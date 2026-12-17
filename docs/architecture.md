@@ -40,6 +40,9 @@ state, with hysteresis. It is not a neural network.
   raw audio, vibration and temperature blocks over the native USB port for
   `tools/capture.py`. Its binary format is documented in
   [raw-protocol.md](raw-protocol.md).
+- The exact feature definitions and units are in
+  [features.md](features.md). The current portable implementation uses its own
+  FFT for native tests; the ESP32 path still has to be timed with esp-dsp.
 
 ## Sensors and features
 

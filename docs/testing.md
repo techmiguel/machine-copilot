@@ -3,13 +3,11 @@
 ## Native core tests
 
 `pio test -e native` builds `lib/core` with Unity and runs the host tests in
-`test/test_core/`. MC-C1 checks the v1 feature counts, the empty signature
-defaults, the scorer result defaults, the hysteresis defaults and the initial
-state of the state machine. MC-C2 adds the CRC-32 vector and a golden raw block
-that must match the Python encoder byte for byte.
-
-The tests deliberately do not claim that feature extraction or scoring is
-implemented; those algorithms arrive in MC-C3 and MC-C4.
+`test/test_core/`. MC-C1 checks the feature layout, signature defaults, scorer
+defaults, hysteresis defaults and the initial state. MC-C2 adds the CRC-32
+vector and a golden raw block that must match the Python encoder byte for
+byte. MC-C3 adds the FFT bin test, synthetic audio/vibration/temperature
+features and their expected values.
 
 On Windows, PlatformIO uses the host MinGW toolchain. If MinGW is installed
 under a path containing spaces, the link step can fail while locating
@@ -23,9 +21,28 @@ python -m pytest tools/
 ```
 
 The tests cover the reference feature layout, the raw protocol encoder and
-parser, sequence tracking, capture array building, `.npz` metadata and a fake
-serial round trip. The numerical feature reference and the golden comparison
-are added in MC-C3.
+parser, sequence tracking, capture array building, `.npz` metadata, a fake
+serial round trip and the numerical feature extraction.
+
+### C++/Python feature equivalence
+
+The feature test compiles the portable core into a shared helper library and
+compares the C++ and Python features on three synthetic cases per signal. Build
+it explicitly if you want to avoid the automatic build inside the test:
+
+```bash
+python tools/build_native_core.py
+MC_NATIVE_CORE_LIB=build/native/libmccore.so python -m pytest tools/
+```
+
+On Windows the helper is `build/native/mccore.dll`; set the variable to that
+path. Every scalar feature must agree within
+`1e-6 + 1e-3 * |reference|`.
+
+This is the algorithmic equivalence check. The real three-recording gold test
+still has to run once the prototype and the MC-C2 captures exist; the small
+recordings belong in `data/golden/`. On-board FFT timing and CPU load also need
+the board.
 
 ## Firmware build
 
@@ -52,8 +69,9 @@ MC-C2 hardware acceptance.
 The GitHub Actions workflow has three jobs:
 
 - Native core tests: `pio test -e native`
-- Python reference tests: `python -m pytest tools/`
+- Python reference tests: builds the native helper library and runs
+  `python -m pytest tools/`
 - Firmware build: `pio run -e s3` and `pio run -e s3_raw`
 
-Sensor measurements, the golden feature test, the fan demonstration and the
-24 h run require hardware and are tracked by their own tasks.
+Sensor measurements, the real golden feature test, the fan demonstration and
+the 24 h run require hardware and are tracked by their own tasks.
