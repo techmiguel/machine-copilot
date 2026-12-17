@@ -1,0 +1,36 @@
+#pragma once
+
+#include <cstdint>
+
+namespace mc {
+
+struct HysteresisConfig {
+    double alpha = 0.1;
+    double threshold_on = 3.0;
+    double threshold_off = 1.8;
+    std::uint32_t raise_count = 10;
+    std::uint32_t clear_count = 30;
+};
+
+// EWMA and counter hysteresis. update() is implemented in MC-C4; the
+// defaults mirror the v1 design values.
+class Hysteresis {
+  public:
+    explicit Hysteresis(HysteresisConfig config = {}) noexcept;
+
+    bool update(double distance);
+    void reset() noexcept;
+
+    double ewma() const noexcept;
+    bool alarm() const noexcept;
+    const HysteresisConfig& config() const noexcept;
+
+  private:
+    HysteresisConfig config_;
+    double ewma_ = 0.0;
+    std::uint32_t above_count_ = 0;
+    std::uint32_t below_count_ = 0;
+    bool alarm_ = false;
+};
+
+}  // namespace mc

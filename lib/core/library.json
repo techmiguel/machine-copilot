@@ -1,0 +1,13 @@
+{
+  "name": "core",
+  "version": "0.1.0",
+  "description": "Portable C++ core for signal features, signatures, scoring and state decisions.",
+  "keywords": ["dsp", "statistics", "condition-monitoring"],
+  "license": "MIT",
+  "frameworks": "*",
+  "platforms": "*",
+  "build": {
+    "srcDir": "src",
+    "includeDir": "include"
+  }
+}
