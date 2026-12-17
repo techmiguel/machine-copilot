@@ -44,7 +44,7 @@ class LineReader {
             }
             const std::size_t copy_length =
                 length_ < line_size - 1 ? length_ : line_size - 1;
-            std::memcpy(line, buffer_, copy_length);
+            std::memcpy(line, buffer_.data(), copy_length);
             line[copy_length] = '\0';
             length_ = 0;
             return true;

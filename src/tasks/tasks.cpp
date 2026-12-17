@@ -9,7 +9,7 @@ namespace {
 
 constexpr const char* kTag = "mc-tasks";
 
-[[noreturn]] void finish_unimplemented(const char* name) {
+void finish_unimplemented(const char* name) {
     ESP_LOGW(kTag, "%s is not implemented yet", name);
     vTaskDelete(nullptr);
 }
