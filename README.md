@@ -4,10 +4,12 @@ Magnet-mounted ESP32-S3 module that learns a machine's healthy sound, vibration 
 ## Development status
 
 This is the v1 development tree. The build environments, portable core
-interfaces, Python reference layout, CI and the `s3_raw` capture path are in
-place. Feature extraction, scoring, storage and networking are added in later
-tasks; see [docs/architecture.md](docs/architecture.md) for the design
-baseline.
+interfaces, Python reference, CI, the `s3_raw` capture path and the portable
+feature extraction are in place. The feature code is not wired into the normal
+firmware yet; the real-recordings gold test and on-board FFT timing are pending
+the prototype. Scoring, storage and networking follow; see
+[docs/architecture.md](docs/architecture.md) for the design baseline and
+[docs/features.md](docs/features.md) for the feature definitions.
 
 ## Building locally
 
@@ -20,8 +22,10 @@ python -m pytest tools/
 pio run -e s3
 ```
 
-`pio run -e s3_raw` builds the raw capture variant. The normal `s3` build
-still boots to a boot log; raw capture lives in `s3_raw`.
+The Python suite builds a small shared library from `lib/core` to compare the
+C++ and Python features; a C++ compiler is needed. `pio run -e s3_raw` builds
+the raw capture variant. The normal `s3` build still boots to a boot log; raw
+capture lives in `s3_raw`.
 
 On Windows, the ESP-IDF builder rejects a PlatformIO core directory whose path
 contains spaces. If your user profile path has a space, point
