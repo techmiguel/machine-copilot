@@ -250,6 +250,26 @@ def extract_vibration_features(
     )
 
 
+def combine_features(
+    audio: np.ndarray,
+    vibration: np.ndarray,
+    temperature: np.ndarray,
+) -> np.ndarray:
+    """Flatten the three signal groups in the model's feature order."""
+    audio_values = np.asarray(audio, dtype=np.float64)
+    vibration_values = np.asarray(vibration, dtype=np.float64)
+    temperature_values = np.asarray(temperature, dtype=np.float64)
+    if (
+        audio_values.shape != (len(AUDIO_FEATURE_NAMES),)
+        or vibration_values.shape != (len(VIBRATION_FEATURE_NAMES),)
+        or temperature_values.shape != (len(TEMPERATURE_FEATURE_NAMES),)
+    ):
+        raise ValueError("unexpected feature-group shape")
+    return np.concatenate(
+        (audio_values, vibration_values, temperature_values)
+    )
+
+
 def extract_temperature_features(
     machine_c: np.ndarray,
     ambient_c: np.ndarray,

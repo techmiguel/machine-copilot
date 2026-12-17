@@ -3,13 +3,15 @@ Magnet-mounted ESP32-S3 module that learns a machine's healthy sound, vibration 
 
 ## Development status
 
-This is the v1 development tree. The build environments, portable core
-interfaces, Python reference, CI, the `s3_raw` capture path and the portable
-feature extraction are in place. The feature code is not wired into the normal
-firmware yet; the real-recordings gold test and on-board FFT timing are pending
-the prototype. Scoring, storage and networking follow; see
-[docs/architecture.md](docs/architecture.md) for the design baseline and
-[docs/features.md](docs/features.md) for the feature definitions.
+This is the v1 development tree. The build environments, portable core,
+Python reference, CI, the `s3_raw` capture path and the portable feature,
+signature, scoring, hysteresis and state logic are in place. The portable model
+is not wired into the normal firmware yet; the real-recordings gold test,
+on-board timing, NVS/HTTP integration and `T_start` auto-learning are pending
+the prototype. Storage and networking follow; see
+[docs/architecture.md](docs/architecture.md) for the design baseline,
+[docs/features.md](docs/features.md) for the feature definitions and
+[docs/model.md](docs/model.md) for the portable model.
 
 ## Building locally
 

@@ -7,7 +7,9 @@
 defaults, hysteresis defaults and the initial state. MC-C2 adds the CRC-32
 vector and a golden raw block that must match the Python encoder byte for
 byte. MC-C3 adds the FFT bin test, synthetic audio/vibration/temperature
-features and their expected values.
+features and their expected values. MC-C4 adds Welford, D near 1 on healthy
+synthetic data, the five-second spike and sustained-drift hysteresis cases,
+state transitions, learned thresholds and the model serialization round trip.
 
 On Windows, PlatformIO uses the host MinGW toolchain. If MinGW is installed
 under a path containing spaces, the link step can fail while locating
@@ -22,7 +24,8 @@ python -m pytest tools/
 
 The tests cover the reference feature layout, the raw protocol encoder and
 parser, sequence tracking, capture array building, `.npz` metadata, a fake
-serial round trip and the numerical feature extraction.
+serial round trip, the numerical feature extraction and the Python model
+reference (Welford, scoring, hysteresis, state machine and thresholds).
 
 ### C++/Python feature equivalence
 

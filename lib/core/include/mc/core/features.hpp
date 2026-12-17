@@ -33,6 +33,15 @@ inline constexpr std::size_t kTemperatureFeatureCount = 2;
 inline constexpr std::size_t kFeatureCount =
     kAudioFeatureCount + kVibrationFeatureCount + kTemperatureFeatureCount;
 
+// Positions in the combined v1 feature vector.
+inline constexpr std::size_t kAudioTotalLevelFeature = kAudioBandCount;
+inline constexpr std::size_t kVibrationRmsFeature =
+    kAudioFeatureCount + kVibrationHarmonicCount + kVibrationBandCount;
+inline constexpr std::size_t kTemperatureDeltaFeature =
+    kAudioFeatureCount + kVibrationFeatureCount;
+
+using FeatureVector = std::array<double, kFeatureCount>;
+
 enum class SignalKind : std::uint8_t {
     Audio,
     Vibration,
@@ -58,6 +67,12 @@ struct TemperatureFeatures {
 
 // Returns the number of scalar features in a signal group.
 std::size_t feature_count(SignalKind kind) noexcept;
+
+// Flattens the three signal groups in the order used by the model and by
+// tools/ref/features.py.
+FeatureVector combine_features(const AudioFeatures& audio,
+                               const VibrationFeatures& vibration,
+                               const TemperatureFeatures& temperature) noexcept;
 
 // Audio: one second of 24-bit mono samples stored as signed int32 values.
 // The bands and the 8-16 kHz envelope use 1024-sample Hann windows with 50%

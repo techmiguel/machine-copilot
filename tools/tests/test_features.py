@@ -9,6 +9,7 @@ from tools.ref.features import (
     TEMPERATURE_FEATURE_SAMPLES,
     VIBRATION_SAMPLE_RATE_HZ,
     VIBRATION_WINDOW_SIZE,
+    combine_features,
     extract_audio_features,
     extract_temperature_features,
     extract_vibration_features,
@@ -70,6 +71,16 @@ def test_temperature_features_ramp() -> None:
     assert features.shape == (2,)
     assert features[0] == pytest.approx(5.295, abs=1e-6)
     assert features[1] == pytest.approx(0.6, abs=1e-6)
+
+
+def test_combined_feature_order() -> None:
+    audio = np.arange(10, dtype=np.float64)
+    vibration = np.arange(8, dtype=np.float64) + 10.0
+    temperature = np.arange(2, dtype=np.float64) + 18.0
+
+    combined = combine_features(audio, vibration, temperature)
+
+    assert combined.tolist() == [float(value) for value in range(20)]
 
 
 def test_feature_extractors_reject_wrong_shapes() -> None:

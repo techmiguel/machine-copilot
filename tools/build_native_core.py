@@ -49,6 +49,7 @@ def build_native_core(output_dir: Path | None = None) -> Path:
     sources = [
         root / "lib" / "core" / "src" / "fft.cpp",
         root / "lib" / "core" / "src" / "features.cpp",
+        root / "lib" / "core" / "src" / "checksum.cpp",
         root / "tools" / "native" / "features_c.cpp",
     ]
     if sys.platform == "darwin":
