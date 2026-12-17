@@ -114,6 +114,28 @@ std::size_t feature_count(SignalKind kind) noexcept {
     return 0;
 }
 
+FeatureVector combine_features(const AudioFeatures& audio,
+                               const VibrationFeatures& vibration,
+                               const TemperatureFeatures& temperature) noexcept {
+    FeatureVector values{};
+    std::size_t index = 0;
+    for (const float value : audio.band_log_energy) {
+        values[index++] = static_cast<double>(value);
+    }
+    values[index++] = static_cast<double>(audio.total_level);
+    values[index++] = static_cast<double>(audio.envelope_kurtosis);
+    for (const float value : vibration.rotation_amplitudes) {
+        values[index++] = static_cast<double>(value);
+    }
+    for (const float value : vibration.band_log_energy) {
+        values[index++] = static_cast<double>(value);
+    }
+    values[index++] = static_cast<double>(vibration.rms);
+    values[index++] = static_cast<double>(temperature.delta_c);
+    values[index++] = static_cast<double>(temperature.slope_c_per_min);
+    return values;
+}
+
 bool extract_audio_features(const std::int32_t* samples,
                             std::size_t sample_count,
                             AudioFeatures& features) {

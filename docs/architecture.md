@@ -43,6 +43,8 @@ state, with hysteresis. It is not a neural network.
 - The exact feature definitions and units are in
   [features.md](features.md). The current portable implementation uses its own
   FFT for native tests; the ESP32 path still has to be timed with esp-dsp.
+- The portable signature, scoring, hysteresis, state and persistence model is
+  described in [model.md](model.md). The NVS and HTTP integration is not done.
 
 ## Sensors and features
 

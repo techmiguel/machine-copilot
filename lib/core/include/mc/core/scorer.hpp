@@ -7,17 +7,30 @@
 
 namespace mc {
 
+struct ScorerConfig {
+    // Design starting value; tune it with healthy validation data.
+    double variance_floor = 1e-6;
+};
+
 struct ScoreResult {
     double distance = 0.0;
     std::array<double, kFeatureCount> z{};
 };
 
-// Computes D from the learned signature. The implementation and the variance
-// floor are part of MC-C4.
+// Scores a feature vector against a learned signature:
+// z = (x - mean) / sqrt(max(variance, variance_floor)),
+// D = mean(z^2) over all v1 features.
 class Scorer {
   public:
-    static ScoreResult score(const Signature& signature,
-                             const std::array<double, kFeatureCount>& features);
+    explicit Scorer(ScorerConfig config = {}) noexcept;
+
+    ScoreResult score(const Signature& signature,
+                      const FeatureVector& features) const noexcept;
+
+    const ScorerConfig& config() const noexcept;
+
+  private:
+    ScorerConfig config_{};
 };
 
 }  // namespace mc

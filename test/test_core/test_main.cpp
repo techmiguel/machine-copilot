@@ -4,11 +4,13 @@
 #include <cmath>
 #include <complex>
 #include <cstdint>
+#include <random>
 #include <vector>
 
 #include "mc/core/features.hpp"
 #include "mc/core/fft.hpp"
 #include "mc/core/hysteresis.hpp"
+#include "mc/core/model.hpp"
 #include "mc/core/raw_protocol.hpp"
 #include "mc/core/scorer.hpp"
 #include "mc/core/signature.hpp"
@@ -241,6 +243,220 @@ void test_temperature_features_ramp(void) {
         machine.data(), ambient.data(), machine.size() - 1U, features));
 }
 
+void test_welford_matches_population_moments(void) {
+    const double values[] = {2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0};
+    mc::FeatureStats stats;
+    for (const double value : values) {
+        mc::welford_add(stats, value);
+    }
+
+    TEST_ASSERT_EQUAL_UINT32(8U, static_cast<std::uint32_t>(stats.samples));
+    TEST_ASSERT_DOUBLE_WITHIN(1e-12, 5.0, stats.mean);
+    TEST_ASSERT_DOUBLE_WITHIN(1e-12, 4.0, stats.variance);
+}
+
+void test_combined_feature_order(void) {
+    mc::AudioFeatures audio;
+    audio.band_log_energy = {0.0F, 1.0F, 2.0F, 3.0F,
+                             4.0F, 5.0F, 6.0F, 7.0F};
+    audio.total_level = 8.0F;
+    audio.envelope_kurtosis = 9.0F;
+
+    mc::VibrationFeatures vibration;
+    vibration.rotation_amplitudes = {10.0F, 11.0F, 12.0F};
+    vibration.band_log_energy = {13.0F, 14.0F, 15.0F, 16.0F};
+    vibration.rms = 17.0F;
+
+    mc::TemperatureFeatures temperature;
+    temperature.delta_c = 18.0F;
+    temperature.slope_c_per_min = 19.0F;
+
+    const mc::FeatureVector features =
+        mc::combine_features(audio, vibration, temperature);
+    for (std::size_t index = 0; index < features.size(); ++index) {
+        TEST_ASSERT_DOUBLE_WITHIN(
+            1e-12, static_cast<double>(index), features[index]);
+    }
+
+    TEST_ASSERT_EQUAL_UINT32(
+        8U, static_cast<std::uint32_t>(mc::kAudioTotalLevelFeature));
+    TEST_ASSERT_EQUAL_UINT32(
+        17U, static_cast<std::uint32_t>(mc::kVibrationRmsFeature));
+
+    mc::Signature signature = mc::make_empty_signature(mc::MachineState::Working);
+    TEST_ASSERT_FALSE(mc::signature_complete(signature));
+    mc::signature_add(signature, features);
+    TEST_ASSERT_TRUE(mc::signature_complete(signature));
+}
+
+void test_scorer_has_distance_one_on_healthy_data(void) {
+    std::mt19937 generator(12345U);
+    std::normal_distribution<double> normal(0.0, 1.0);
+    constexpr std::size_t kTrainingSamples = 2000U;
+    constexpr std::size_t kTestSamples = 2000U;
+
+    mc::Signature signature =
+        mc::make_empty_signature(mc::MachineState::Working);
+    for (std::size_t sample = 0; sample < kTrainingSamples; ++sample) {
+        mc::FeatureVector features{};
+        for (double& value : features) {
+            value = normal(generator);
+        }
+        mc::signature_add(signature, features);
+    }
+    TEST_ASSERT_TRUE(mc::signature_complete(signature));
+
+    const mc::Scorer scorer;
+    double distance_sum = 0.0;
+    for (std::size_t sample = 0; sample < kTestSamples; ++sample) {
+        mc::FeatureVector features{};
+        for (double& value : features) {
+            value = normal(generator);
+        }
+        distance_sum += scorer.score(signature, features).distance;
+    }
+    const double mean_distance =
+        distance_sum / static_cast<double>(kTestSamples);
+    TEST_ASSERT_TRUE(mean_distance > 0.9);
+    TEST_ASSERT_TRUE(mean_distance < 1.1);
+}
+
+void test_hysteresis_ignores_a_five_second_spike(void) {
+    mc::Hysteresis hysteresis;
+    for (int index = 0; index < 10; ++index) {
+        TEST_ASSERT_FALSE(hysteresis.update(1.0));
+    }
+    for (int index = 0; index < 5; ++index) {
+        TEST_ASSERT_FALSE(hysteresis.update(10.0));
+    }
+    for (int index = 0; index < 100; ++index) {
+        TEST_ASSERT_FALSE(hysteresis.update(1.0));
+    }
+}
+
+void test_hysteresis_triggers_and_clears_on_sustained_change(void) {
+    mc::Hysteresis hysteresis;
+    for (int index = 0; index < 10; ++index) {
+        (void)hysteresis.update(1.0);
+    }
+    for (int index = 0; index < 20; ++index) {
+        (void)hysteresis.update(10.0);
+    }
+    TEST_ASSERT_TRUE(hysteresis.alarm());
+
+    for (int index = 0; index < 200; ++index) {
+        (void)hysteresis.update(1.0);
+    }
+    TEST_ASSERT_FALSE(hysteresis.alarm());
+}
+
+void test_state_machine_transitions(void) {
+    mc::StateMachineConfig config;
+    config.t_start_seconds = 5.0;
+    config.vibration_off_threshold_g = 0.05;
+    config.sound_off_threshold_dbfs = -40.0;
+    mc::StateMachine machine(config);
+
+    TEST_ASSERT_TRUE(machine.update(0.01, -60.0, 0.0) ==
+                     mc::MachineState::Off);
+    TEST_ASSERT_TRUE(machine.update(0.10, -20.0, 100.0) ==
+                     mc::MachineState::Starting);
+    TEST_ASSERT_TRUE(machine.update(0.10, -20.0, 104.9) ==
+                     mc::MachineState::Starting);
+    TEST_ASSERT_TRUE(machine.update(0.10, -20.0, 105.1) ==
+                     mc::MachineState::Working);
+    TEST_ASSERT_TRUE(machine.update(0.01, -60.0, 106.0) ==
+                     mc::MachineState::Off);
+    TEST_ASSERT_TRUE(machine.update(0.10, -20.0, 107.0) ==
+                     mc::MachineState::Starting);
+
+    mc::StateMachineConfig immediate = config;
+    immediate.t_start_seconds = 0.0;
+    mc::StateMachine no_startup(immediate);
+    TEST_ASSERT_TRUE(no_startup.update(0.10, -20.0, 0.0) ==
+                     mc::MachineState::Working);
+}
+
+void test_off_thresholds_from_signature(void) {
+    mc::Signature off = mc::make_empty_signature(mc::MachineState::Off);
+    off.features[mc::kAudioTotalLevelFeature] = {-60.0, 4.0, 12U};
+    off.features[mc::kVibrationRmsFeature] = {0.01, 1e-4, 12U};
+
+    mc::OffThresholds thresholds;
+    const mc::OffThresholdConfig config;
+    TEST_ASSERT_TRUE(mc::derive_off_thresholds(off, config, thresholds));
+    TEST_ASSERT_DOUBLE_WITHIN(1e-9, -54.0, thresholds.sound_dbfs);
+    TEST_ASSERT_DOUBLE_WITHIN(1e-9, 0.04, thresholds.vibration_g);
+
+    const mc::Signature empty = mc::make_empty_signature(mc::MachineState::Off);
+    TEST_ASSERT_FALSE(mc::derive_off_thresholds(empty, config, thresholds));
+}
+
+void test_alarm_thresholds_from_validation(void) {
+    std::vector<double> scores(100U);
+    for (std::size_t index = 0; index < scores.size(); ++index) {
+        scores[index] = static_cast<double>(index + 1U);
+    }
+
+    mc::AlarmThresholds thresholds;
+    TEST_ASSERT_TRUE(mc::derive_alarm_thresholds(
+        scores.data(), scores.size(), thresholds));
+    TEST_ASSERT_DOUBLE_WITHIN(1e-9, 149.8515, thresholds.threshold_on);
+    TEST_ASSERT_DOUBLE_WITHIN(1e-9, 89.9109, thresholds.threshold_off);
+
+    const double low_scores[] = {1.0, 1.0, 1.0};
+    TEST_ASSERT_TRUE(mc::derive_alarm_thresholds(
+        low_scores, 3U, thresholds));
+    TEST_ASSERT_DOUBLE_WITHIN(1e-9, 3.0, thresholds.threshold_on);
+    TEST_ASSERT_DOUBLE_WITHIN(1e-9, 1.8, thresholds.threshold_off);
+}
+
+void test_model_serialization_round_trip(void) {
+    mc::MachineModel model = mc::make_empty_model();
+    model.signature(mc::MachineState::Working).rotation_frequency_hz = 17.5F;
+    model.signature(mc::MachineState::Working).features[0] =
+        {1.0, 2.0, 3U};
+    model.signature(mc::MachineState::Working).features[19] =
+        {-4.0, 0.5, 6U};
+    model.t_start_seconds = 4.5;
+    model.off_vibration_threshold_g = 0.06;
+    model.off_sound_threshold_dbfs = -45.0;
+    model.threshold_on = 6.0;
+    model.threshold_off = 3.6;
+
+    const std::vector<std::uint8_t> encoded = mc::encode_model(model);
+    TEST_ASSERT_TRUE(encoded.size() <= 2048U);
+
+    mc::MachineModel decoded = mc::make_empty_model();
+    TEST_ASSERT_TRUE(
+        mc::decode_model(encoded.data(), encoded.size(), decoded));
+    TEST_ASSERT_TRUE(decoded.signature(mc::MachineState::Off).state ==
+                     mc::MachineState::Off);
+    TEST_ASSERT_TRUE(decoded.signature(mc::MachineState::Starting).state ==
+                     mc::MachineState::Starting);
+    TEST_ASSERT_TRUE(decoded.signature(mc::MachineState::Working).state ==
+                     mc::MachineState::Working);
+    TEST_ASSERT_FLOAT_WITHIN(
+        1e-6F, 17.5F,
+        decoded.signature(mc::MachineState::Working).rotation_frequency_hz);
+    TEST_ASSERT_DOUBLE_WITHIN(
+        1e-12, 1.0,
+        decoded.signature(mc::MachineState::Working).features[0].mean);
+    TEST_ASSERT_DOUBLE_WITHIN(
+        1e-12, -4.0,
+        decoded.signature(mc::MachineState::Working).features[19].mean);
+    TEST_ASSERT_DOUBLE_WITHIN(1e-12, 4.5, decoded.t_start_seconds);
+    TEST_ASSERT_DOUBLE_WITHIN(1e-12, 6.0, decoded.threshold_on);
+    TEST_ASSERT_DOUBLE_WITHIN(1e-12, 3.6, decoded.threshold_off);
+
+    std::vector<std::uint8_t> corrupted = encoded;
+    corrupted.back() ^= 0xFFU;
+    TEST_ASSERT_FALSE(
+        mc::decode_model(corrupted.data(), corrupted.size(), decoded));
+    TEST_ASSERT_FALSE(mc::decode_model(
+        encoded.data(), encoded.size() - 1U, decoded));
+}
+
 int main(void) {
     UNITY_BEGIN();
     RUN_TEST(test_feature_counts_match_the_v1_layout);
@@ -254,5 +470,14 @@ int main(void) {
     RUN_TEST(test_audio_features_tone);
     RUN_TEST(test_vibration_features_tone);
     RUN_TEST(test_temperature_features_ramp);
+    RUN_TEST(test_welford_matches_population_moments);
+    RUN_TEST(test_combined_feature_order);
+    RUN_TEST(test_scorer_has_distance_one_on_healthy_data);
+    RUN_TEST(test_hysteresis_ignores_a_five_second_spike);
+    RUN_TEST(test_hysteresis_triggers_and_clears_on_sustained_change);
+    RUN_TEST(test_state_machine_transitions);
+    RUN_TEST(test_off_thresholds_from_signature);
+    RUN_TEST(test_alarm_thresholds_from_validation);
+    RUN_TEST(test_model_serialization_round_trip);
     return UNITY_END();
 }

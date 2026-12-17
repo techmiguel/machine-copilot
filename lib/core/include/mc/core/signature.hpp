@@ -27,4 +27,14 @@ struct Signature {
 
 Signature make_empty_signature(MachineState state = MachineState::Off);
 
+// Online population mean/variance update (Welford). The first sample leaves
+// the variance at zero until a second sample is added.
+void welford_add(FeatureStats& stats, double value) noexcept;
+
+// Adds one flattened feature vector to a signature.
+void signature_add(Signature& signature, const FeatureVector& features) noexcept;
+
+// True when every feature has at least one sample.
+bool signature_complete(const Signature& signature) noexcept;
+
 }  // namespace mc

@@ -18,6 +18,8 @@ class Hysteresis {
   public:
     explicit Hysteresis(HysteresisConfig config = {}) noexcept;
 
+    // The first update initializes the EWMA to the first distance. The alarm
+    // uses the configured threshold and consecutive-decision counts.
     bool update(double distance);
     void reset() noexcept;
 
@@ -31,6 +33,7 @@ class Hysteresis {
     std::uint32_t above_count_ = 0;
     std::uint32_t below_count_ = 0;
     bool alarm_ = false;
+    bool initialized_ = false;
 };
 
 }  // namespace mc
