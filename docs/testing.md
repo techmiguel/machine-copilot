@@ -40,6 +40,10 @@ capture mode. The normal firmware currently prints a boot log; the raw
 environment initializes the microphone, IMU and both NTC channels and streams
 binary blocks over the native USB port.
 
+The ESP-IDF builder also rejects whitespace in the PlatformIO core directory.
+On Windows, set `PLATFORMIO_CORE_DIR` to a path without spaces when the user
+profile path contains one.
+
 The 60 s no-loss capture needs the assembled prototype and is tracked as the
 MC-C2 hardware acceptance.
 

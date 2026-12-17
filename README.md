@@ -23,6 +23,15 @@ pio run -e s3
 `pio run -e s3_raw` builds the raw capture variant. The normal `s3` build
 still boots to a boot log; raw capture lives in `s3_raw`.
 
+On Windows, the ESP-IDF builder rejects a PlatformIO core directory whose path
+contains spaces. If your user profile path has a space, point
+`PLATFORMIO_CORE_DIR` at a directory without spaces before installing the
+platform, for example `C:\pio`:
+
+```powershell
+$env:PLATFORMIO_CORE_DIR = "C:\pio"
+```
+
 ## Raw capture
 
 Flash the raw environment and connect the native USB port (the USB
