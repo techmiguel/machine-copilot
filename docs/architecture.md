@@ -36,6 +36,10 @@ state, with hysteresis. It is not a neural network.
   the host.
 - `tools/ref/` mirrors the feature layout and algorithms in Python so the C++
   implementation can be compared against it on the same raw data.
+- The `s3_raw` environment bypasses the feature and decision tasks and streams
+  raw audio, vibration and temperature blocks over the native USB port for
+  `tools/capture.py`. Its binary format is documented in
+  [raw-protocol.md](raw-protocol.md).
 
 ## Sensors and features
 

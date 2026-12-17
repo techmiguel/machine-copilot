@@ -4,6 +4,7 @@
 
 #include "mc/core/features.hpp"
 #include "mc/core/hysteresis.hpp"
+#include "mc/core/raw_protocol.hpp"
 #include "mc/core/scorer.hpp"
 #include "mc/core/signature.hpp"
 #include "mc/core/state_machine.hpp"
@@ -77,6 +78,42 @@ void test_state_machine_starts_off(void) {
     TEST_ASSERT_EQUAL_STRING("working", mc::to_string(mc::MachineState::Working));
 }
 
+void test_raw_protocol_crc32(void) {
+    const std::uint8_t data[] = {'1', '2', '3', '4', '5', '6', '7', '8', '9'};
+
+    TEST_ASSERT_EQUAL_HEX32(0xCBF43926U, mc::raw::crc32(data, sizeof(data)));
+}
+
+void test_raw_protocol_golden_frame(void) {
+    const std::uint8_t payload[] = {0x11, 0x22, 0x33, 0x44,
+                                    0x55, 0x66, 0x77, 0x88};
+    const std::uint8_t expected[] = {
+        0x4D, 0x43, 0x01, 0x01, 0x04, 0x03, 0x02, 0x01,
+        0x08, 0x07, 0x06, 0x05, 0x04, 0x03, 0x02, 0x01,
+        0x02, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00,
+        0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88,
+        0x25, 0x25, 0xC7, 0x08,
+    };
+    const mc::raw::BlockHeader header{
+        mc::raw::BlockType::Audio,
+        0x01020304U,
+        0x0102030405060708ULL,
+        2U,
+        8U,
+    };
+    std::uint8_t frame[mc::raw::kMaxFrameSize] = {};
+
+    const std::size_t size =
+        mc::raw::encode_block(header, payload, frame, sizeof(frame));
+    TEST_ASSERT_EQUAL_UINT32(36U, static_cast<std::uint32_t>(size));
+    TEST_ASSERT_EQUAL_MEMORY(expected, frame, sizeof(expected));
+
+    TEST_ASSERT_EQUAL_UINT32(
+        0U,
+        static_cast<std::uint32_t>(
+            mc::raw::encode_block(header, payload, frame, sizeof(expected) - 1)));
+}
+
 int main(void) {
     UNITY_BEGIN();
     RUN_TEST(test_feature_counts_match_the_v1_layout);
@@ -84,5 +121,7 @@ int main(void) {
     RUN_TEST(test_score_result_defaults);
     RUN_TEST(test_hysteresis_starts_clear_with_v1_defaults);
     RUN_TEST(test_state_machine_starts_off);
+    RUN_TEST(test_raw_protocol_crc32);
+    RUN_TEST(test_raw_protocol_golden_frame);
     return UNITY_END();
 }

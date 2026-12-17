@@ -3,10 +3,11 @@ Magnet-mounted ESP32-S3 module that learns a machine's healthy sound, vibration 
 
 ## Development status
 
-This is the v1 development skeleton. The build environments, the portable core
-interfaces, the Python reference layout and CI are in place. Sensor capture,
-feature extraction, scoring, storage and networking are added in later tasks;
-see [docs/architecture.md](docs/architecture.md) for the design baseline.
+This is the v1 development tree. The build environments, portable core
+interfaces, Python reference layout, CI and the `s3_raw` capture path are in
+place. Feature extraction, scoring, storage and networking are added in later
+tasks; see [docs/architecture.md](docs/architecture.md) for the design
+baseline.
 
 ## Building locally
 
@@ -19,8 +20,27 @@ python -m pytest tools/
 pio run -e s3
 ```
 
-`pio run -e s3_raw` builds the raw capture variant. The firmware currently
-boots to a boot log and does not initialize sensors yet.
+`pio run -e s3_raw` builds the raw capture variant. The normal `s3` build
+still boots to a boot log; raw capture lives in `s3_raw`.
+
+## Raw capture
+
+Flash the raw environment and connect the native USB port (the USB
+Serial/JTAG port, not the UART bridge used for logs):
+
+```bash
+pio run -e s3_raw -t upload
+python tools/capture.py --port COM5 --seconds 60 --label sano_v2 \
+    --metadata fan_speed=2 --metadata mount=magnet
+```
+
+The capture tool sends `PING` and `START`, verifies block sequence continuity,
+and saves the raw arrays and metadata in `data/<label>.npz`. The binary
+protocol and the `.npz` array layout are documented in
+[docs/raw-protocol.md](docs/raw-protocol.md).
+
+The firmware and protocol are implemented, but the 60 s board acceptance still
+has to be run on the prototype. No measurement from that run is published yet.
 
 ## License
 
@@ -28,4 +48,3 @@ Firmware, tests and tools are released under the MIT License; see
 [LICENSE](LICENSE). Hardware design files under `hardware/` are released under
 the CERN Open Hardware Licence Version 2 - Weakly Reciprocal
 (CERN-OHL-W-2.0); see [hardware/LICENSE](hardware/LICENSE).
-
