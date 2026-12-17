@@ -22,3 +22,10 @@ pio run -e s3
 `pio run -e s3_raw` builds the raw capture variant. The firmware currently
 boots to a boot log and does not initialize sensors yet.
 
+## License
+
+Firmware, tests and tools are released under the MIT License; see
+[LICENSE](LICENSE). Hardware design files under `hardware/` are released under
+the CERN Open Hardware Licence Version 2 - Weakly Reciprocal
+(CERN-OHL-W-2.0); see [hardware/LICENSE](hardware/LICENSE).
+
