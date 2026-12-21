@@ -3,3 +3,10 @@
 # otherwise mirror log output to the USB port and corrupt the binary stream.
 CONFIG_ESP_CONSOLE_UART_DEFAULT=y
 CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+
+# 8 MB flash with two OTA slots, a 1 MB history log and a 64 KB event log.
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+# Basic auth headers and form posts from the panel.
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=1024

@@ -1,5 +1,9 @@
 #include "mc/core/fft.hpp"
 
+// The firmware defines MC_FFT_EXTERNAL and links an esp-dsp backend instead
+// (src/drivers/fft_esp.cpp). Host builds and tests use this implementation.
+#if !defined(MC_FFT_EXTERNAL)
+
 #include <array>
 #include <cmath>
 #include <utility>
@@ -64,3 +68,5 @@ void fft_1024(std::complex<double>* data) noexcept {
 }
 
 }  // namespace mc::dsp
+
+#endif  // !MC_FFT_EXTERNAL

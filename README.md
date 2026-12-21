@@ -3,15 +3,21 @@ Magnet-mounted ESP32-S3 module that learns a machine's healthy sound, vibration 
 
 ## Development status
 
-This is the v1 development tree. The build environments, portable core,
-Python reference, CI, the `s3_raw` capture path and the portable feature,
-signature, scoring, hysteresis and state logic are in place. The portable model
-is not wired into the normal firmware yet; the real-recordings gold test,
-on-board timing, NVS/HTTP integration and `T_start` auto-learning are pending
-the prototype. Storage and networking follow; see
-[docs/architecture.md](docs/architecture.md) for the design baseline,
-[docs/features.md](docs/features.md) for the feature definitions and
-[docs/model.md](docs/model.md) for the portable model.
+This is the v1 development tree. The portable core (features, signature,
+scoring, hysteresis, states, guided learning, failure hints, flash record log),
+the Python reference, CI and the `s3_raw` capture path are in place. The `s3`
+firmware runs the whole local chain: sensing, features, guided learning,
+decision, LED and buzzer, history and event logs in flash, and a password
+protected web panel. None of it has run on the prototype yet: the
+real-recordings gold test, on-board timing and every measured result are
+pending the bench. Telegram/MQTT alerts and battery modes follow.
+
+See [docs/architecture.md](docs/architecture.md) for the design baseline,
+[docs/features.md](docs/features.md) for the feature definitions,
+[docs/model.md](docs/model.md) for the model and learning,
+[docs/web-api.md](docs/web-api.md) for the panel, API and storage, and
+[docs/bench-guide.md](docs/bench-guide.md) for flashing, first setup and the
+learning procedure.
 
 ## Building locally
 

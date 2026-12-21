@@ -1,9 +1,11 @@
 # Portable signature, scoring and state model
 
 Status: the portable C++ logic and the Python reference are implemented and
-covered by synthetic tests. The real MC-T1 alarms, the NVS/HTTP integration,
-the automatic estimation of `T_start` from the three learning starts and the
-failure-mode hint classification are still pending the prototype.
+covered by synthetic tests. MC-C5 adds the guided learner (with the automatic
+`T_start` and rotation estimates), the failure-mode hints and the NVS/HTTP
+integration in the firmware. The real MC-T1 alarms are still pending the
+prototype. The learner and the hints exist in C++ only; the Python reference
+covers the alarm logic.
 
 ## Welford signature
 
@@ -83,8 +85,7 @@ off -> either metric above       -> starting, then working after T_start seconds
 working with both below          -> off
 ```
 
-`T_start` is a model parameter. The three learning starts can measure it, but
-the automatic extraction rule has not been implemented yet.
+`T_start` is a model parameter, learned by the guided learner below.
 
 ## Portable persistence
 
@@ -100,8 +101,9 @@ All multi-byte fields are little endian. Version is 1; the magic is `MCM`.
 finite values and CRC. The model type is statically checked to stay at or below
 2 KB, and the encoded model is tested to fit in 2 KB.
 
-The blob is not yet written to NVS and there are no HTTP endpoints yet. Those
-are firmware integration work for the next stage.
+The firmware stores the blob in NVS (namespace `model`, key `v1`) when
+learning ends and loads it at boot; a blob with a wrong version or CRC is
+rejected and the module asks to be learned again. `/api/signature` shows it.
 
 ## Python reference
 
@@ -113,7 +115,65 @@ drift cases, state transitions, thresholds and variance-floor scoring.
 The binary model serialization is currently a C++-only persistence format; the
 Python reference covers the alarm logic, not NVS codec parity.
 
-Failure-mode hints (1x imbalance, 2x misalignment, harmonics/looseness, bearing
-bands and thermal drift) are left for the presentation layer: the signed z
-vector is available, but the hint thresholds and messages have not been
-implemented.
+## Guided learning
+
+`Learner` (`lib/core/learner.*`) turns one feature vector per second into a
+complete model. Defaults, all in `LearnerConfig`:
+
+| Phase | Ends when | Produces |
+|---|---|---|
+| `off_baseline` | 120 vectors with the machine off | off signature; off/on thresholds (mean + 3σ of vibration RMS and sound level) |
+| `wait_start` | the machine turns on | — |
+| `rotation` | 20 per-second estimates after skipping the first 10 s of the run | rotation frequency (median) |
+| `collecting` | ≥ 3 recorded starts and ≥ 1200 s of working data | `T_start`, starting and working signatures |
+| `validating` | 1800 scored vectors with the machine on | `T_on`, `T_off` |
+
+- The first start is spent on the rotation estimate; only the starts that
+  begin once the rotation is known are "recorded". The first 60 s of every
+  recorded start are buffered (up to five starts, as float); later vectors go
+  straight to the working signature.
+- `T_start` = the last second, over the recorded starts, where the vibration
+  RMS was more than 3 working standard deviations from the working mean
+  (σ floored at 5% of the mean and at 1e-4 g), capped at 60 s. Buffered vectors
+  before `T_start` go to the starting signature, the rest to working.
+- `fixed_rotation_hz > 0` skips the rotation phase.
+- Vibration features that were computed before the rotation was known are not
+  learned or scored.
+
+### Rotation estimate
+
+`estimate_rotation_hz()` takes the strongest 5-200 Hz bin of the selected axis,
+skipping ±1 Hz around the mains frequency and its second harmonic. It then
+looks for subharmonics f/k, k = 5..2, from the lowest up, and takes the first
+one that still carries at least 20% of the peak, so a blade-pass tone at
+N × 1x does not replace 1x. Parabolic interpolation refines the bin.
+
+A healthy, well-balanced fan may have a 1x line below 20% of its blade-pass
+tone; then the estimate is the blade-pass frequency. The panel shows the value
+in Hz and rpm so it can be checked, and `fixed_rotation_hz` overrides it.
+
+## Runtime decision
+
+- Off is not scored: its signature describes the room, and a noisy room must
+  not raise a machine alarm. The EWMA holds while the machine is off.
+- In starting and working, D is scored against that state's signature and fed
+  to the hysteresis with the learned `T_on` / `T_off`.
+- Learning suspends alarms; a new model replaces the old one only when its
+  validation ends.
+
+## Failure-mode hints
+
+`hint_for()` (`lib/core/hints.*`) names the feature group of the largest |z|,
+only when |z| ≥ 3:
+
+| Largest z magnitude in | Hint |
+|---|---|
+| rotation 1x | imbalance |
+| rotation 2x | misalignment |
+| rotation 3x, vibration bands | looseness |
+| vibration RMS | vibration |
+| 8-16 kHz bands, envelope kurtosis | bearing |
+| sound total level | noise |
+| ΔT, ΔT slope | thermal |
+
+They are hints, never a diagnosis.
