@@ -9,6 +9,7 @@
 #include "mc/core/alert_text.hpp"
 #include "mc/core/features.hpp"
 #include "mc/core/hints.hpp"
+#include "mc/core/hysteresis.hpp"
 #include "mc/core/learner.hpp"
 #include "mc/core/record_log.hpp"
 
@@ -396,6 +397,31 @@ void test_alert_text_and_json(void) {
         mc::alert_text(event, "3FA2", 0.0).c_str());
 }
 
+void test_hysteresis_survives_a_restore(void) {
+    // Ten decisions above T_on split over two short wake windows still raise
+    // the alarm when the state is carried across the sleep.
+    mc::Hysteresis first;
+    for (int index = 0; index < 6; ++index) {
+        TEST_ASSERT_FALSE(first.update(10.0));
+    }
+    const mc::HysteresisState saved = first.state();
+
+    mc::Hysteresis second;
+    second.restore(saved);
+    TEST_ASSERT_EQUAL_DOUBLE(first.ewma(), second.ewma());
+    bool alarm = false;
+    for (int index = 0; index < 4; ++index) {
+        alarm = second.update(10.0);
+    }
+    TEST_ASSERT_TRUE(alarm);
+
+    mc::Hysteresis fresh;
+    for (int index = 0; index < 4; ++index) {
+        alarm = fresh.update(10.0);
+    }
+    TEST_ASSERT_FALSE(alarm);
+}
+
 int main(int argc, char** argv) {
     (void)argc;
     (void)argv;
@@ -409,5 +435,6 @@ int main(int argc, char** argv) {
     RUN_TEST(test_learner_runs_the_guided_sequence);
     RUN_TEST(test_learner_fixed_rotation_and_cancel);
     RUN_TEST(test_alert_text_and_json);
+    RUN_TEST(test_hysteresis_survives_a_restore);
     return UNITY_END();
 }

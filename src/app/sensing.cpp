@@ -1,12 +1,15 @@
 #include "app/sensing.hpp"
 
 #include <algorithm>
+#include <atomic>
 #include <memory>
 
 #include "board/pins.hpp"
 #include "drivers/i2s_mic.hpp"
 #include "drivers/imu.hpp"
 #include "drivers/ntc.hpp"
+#include "esp_adc/adc_cali.h"
+#include "esp_adc/adc_cali_scheme.h"
 #include "esp_log.h"
 #include "esp_timer.h"
 #include "freertos/semphr.h"
@@ -27,6 +30,12 @@ std::size_t g_vibration_head = 0;  // next sample slot
 std::size_t g_vibration_count = 0;
 std::size_t g_temperature_head = 0;
 std::size_t g_temperature_count = 0;
+bool g_battery_adc = false;
+// Deep-sleep handshake with the vibration task, which owns the I2C bus.
+std::atomic<int> g_sleep_request{0};  // 0 none, 1 stop, 2 motion wake
+std::atomic<std::uint8_t> g_motion_threshold{20};
+SemaphoreHandle_t g_sleep_done = nullptr;
+std::atomic<bool> g_sleep_ok{false};
 
 void audio_task(void*) {
     auto mic = std::make_unique<drivers::I2sMicrophone>();
@@ -80,11 +89,38 @@ void vibration_task(void*) {
     if (!imu_ok) {
         ESP_LOGE(kTag, "MPU6050 init failed");
     }
+    adc_cali_handle_t battery_cali = nullptr;
+    if (g_battery_adc && adc != nullptr) {
+        adc_oneshot_chan_cfg_t channel{};
+        channel.atten = ADC_ATTEN_DB_12;
+        channel.bitwidth = ADC_BITWIDTH_12;
+        adc_cali_curve_fitting_config_t cali{};
+        cali.unit_id = ADC_UNIT_1;
+        cali.chan = board::kBatteryChannel;
+        cali.atten = ADC_ATTEN_DB_12;
+        cali.bitwidth = ADC_BITWIDTH_12;
+        if (adc_oneshot_config_channel(adc, board::kBatteryChannel, &channel) != ESP_OK ||
+            adc_cali_create_scheme_curve_fitting(&cali, &battery_cali) != ESP_OK) {
+            ESP_LOGE(kTag, "battery ADC init failed");
+            battery_cali = nullptr;
+        }
+    }
 
     std::int64_t next_temperature_us = esp_timer_get_time();
     TickType_t wake = xTaskGetTickCount();
     for (;;) {
         vTaskDelayUntil(&wake, kImuPollPeriod);
+
+        const int sleep_request = g_sleep_request.exchange(0);
+        if (sleep_request != 0) {
+            const bool ok = sleep_request == 2
+                                ? imu->enable_motion_wake(g_motion_threshold.load())
+                                : true;
+            g_sleep_ok.store(ok);
+            imu_ok = false;  // the IMU stays in its sleep setup until reboot
+            xSemaphoreGive(g_sleep_done);
+            vTaskSuspend(nullptr);
+        }
 
         std::size_t count = 0;
         if (imu_ok) {
@@ -104,6 +140,7 @@ void vibration_task(void*) {
 
         float machine = 0.0F;
         float ambient = 0.0F;
+        float battery_v = 0.0F;
         bool new_temperature = false;
         const std::int64_t now = esp_timer_get_time();
         if (now >= next_temperature_us) {
@@ -113,6 +150,13 @@ void vibration_task(void*) {
             }
             new_temperature = ntc_ok && machine_ntc.read_temperature_c(machine) &&
                               ambient_ntc.read_temperature_c(ambient);
+            int raw = 0;
+            int millivolts = 0;
+            if (battery_cali != nullptr &&
+                adc_oneshot_read(adc, board::kBatteryChannel, &raw) == ESP_OK &&
+                adc_cali_raw_to_voltage(battery_cali, raw, &millivolts) == ESP_OK) {
+                battery_v = 2.0F * static_cast<float>(millivolts) / 1000.0F;
+            }
         }
 
         xSemaphoreTake(g_window_mutex, portMAX_DELAY);
@@ -127,6 +171,9 @@ void vibration_task(void*) {
             g_ring->ambient_c[g_temperature_head] = ambient;
             g_temperature_head = (g_temperature_head + 1) % kTemperatureFeatureSamples;
             ++g_temperature_count;
+        }
+        if (battery_v > 0.0F) {
+            g_ring->battery_v = battery_v;
         }
         g_ring->imu_ok = imu_ok;
         g_ring->ntc_ok = ntc_ok && (new_temperature || g_temperature_count > 0);
@@ -160,11 +207,23 @@ void copy_sensor_window(SensorWindow& window) {
     }
     window.imu_ok = g_ring->imu_ok;
     window.ntc_ok = g_ring->ntc_ok;
+    window.battery_v = g_ring->battery_v;
     xSemaphoreGive(g_window_mutex);
 }
 
-bool start_sensing(QueueHandle_t audio_queue) {
+bool sensing_prepare_sleep(bool motion_wake, std::uint8_t threshold) {
+    g_motion_threshold.store(threshold);
+    g_sleep_request.store(motion_wake ? 2 : 1);
+    if (xSemaphoreTake(g_sleep_done, pdMS_TO_TICKS(1000)) != pdTRUE) {
+        return false;
+    }
+    return g_sleep_ok.load();
+}
+
+bool start_sensing(QueueHandle_t audio_queue, bool battery_adc) {
     g_audio_queue = audio_queue;
+    g_battery_adc = battery_adc;
+    g_sleep_done = xSemaphoreCreateBinary();
     g_window_mutex = xSemaphoreCreateMutex();
     g_ring = std::make_unique<SensorWindow>();
     // Audio on core 1 next to the decision task; Wi-Fi stays on core 0.

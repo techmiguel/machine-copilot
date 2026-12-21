@@ -30,6 +30,7 @@ struct Status {
     double rotation_hz = 0.0;
     float machine_c = 0.0F;
     float ambient_c = 0.0F;
+    float battery_v = 0.0F;  // 0 = not measured
     LearnProgress learn{};
     FeatureVector features{};
 };

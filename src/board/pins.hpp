@@ -24,5 +24,7 @@ inline constexpr gpio_num_t kBatteryAdc = GPIO_NUM_10;
 
 inline constexpr adc_channel_t kMachineNtcChannel = ADC_CHANNEL_0;  // GPIO1
 inline constexpr adc_channel_t kAmbientNtcChannel = ADC_CHANNEL_1;  // GPIO2
+// Battery through a 2 x 1 MOhm divider (battery = 2 x ADC voltage).
+inline constexpr adc_channel_t kBatteryChannel = ADC_CHANNEL_9;  // GPIO10
 
 }  // namespace mc::board

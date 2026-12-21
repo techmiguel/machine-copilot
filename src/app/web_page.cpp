@@ -39,7 +39,7 @@ svg{width:100%;height:220px;display:block}form{display:grid;gap:8px;grid-templat
 <p id="lhelp" class="muted"></p>
 <p><button class="primary" onclick="learn('start')">Learn this machine</button> <button onclick="learn('cancel')">Cancel</button></p></section>
 <section><h2>Sensors</h2><dl><dt>Status</dt><dd id="sens">–</dd><dt>Machine</dt><dd id="tm">–</dd><dt>Ambient</dt><dd id="ta">–</dd>
-<dt>Vibration RMS</dt><dd id="vrms">–</dd><dt>Sound level</dt><dd id="slev">–</dd><dt>Uptime</dt><dd id="up">–</dd></dl></section>
+<dt>Battery</dt><dd id="bat">–</dd><dt>Vibration RMS</dt><dd id="vrms">–</dd><dt>Sound level</dt><dd id="slev">–</dd><dt>Uptime</dt><dd id="up">–</dd></dl></section>
 <section class="wide"><h2>History <select id="range" onchange="history()"><option value="24">24 h</option><option value="168">7 days</option></select></h2>
 <svg id="chart" viewBox="0 0 1000 220" preserveAspectRatio="none"></svg>
 <div class="muted" id="chartinfo">Peak EWMA per point; red = alarm, grey = learning, dashed = alarm threshold.</div></section>
@@ -55,6 +55,11 @@ svg{width:100%;height:220px;display:block}form{display:grid;gap:8px;grid-templat
 <label>MQTT broker</label><input name="mqtt_uri" placeholder="mqtt://192.168.1.10:1883" maxlength="120">
 <label>MQTT user</label><input name="mqtt_user" maxlength="64">
 <label>MQTT password</label><input name="mqtt_pw" type="password" placeholder="unchanged (- clears)" maxlength="64">
+<label>Power mode</label><select name="power_cycle"><option value="0">continuous</option><option value="1">cycle (battery)</option></select>
+<label>Cycle period (s)</label><input name="cycle_s" type="number" min="60" max="3600">
+<label>Measure per wake (s)</label><input name="measure_s" type="number" min="5" max="60">
+<label>Motion wake threshold</label><input name="motion_threshold" type="number" min="1" max="255">
+<label>Battery divider on GPIO10</label><select name="battery_adc"><option value="0">no</option><option value="1">yes</option></select>
 <label>New admin password</label><input name="admin" type="password" placeholder="unchanged" minlength="8" maxlength="64">
 <span></span><button class="primary">Save</button></form>
 <p><button onclick="testalert()">Send test alert</button> <span id="ntf" class="muted"></span></p><p id="cfgmsg" class="muted"></p></section>
@@ -79,7 +84,7 @@ $('lwork').textContent=fmt(l.working_s/60,1)+' min';$('lval').textContent=fmt(l.
 $('lhelp').textContent=HELP[l.phase]||'';
 $('sens').textContent=s.sensors_ok?'ok':'missing data';$('sens').className=s.sensors_ok?'ok':'bad';
 $('tm').textContent=fmt(s.machine_c,1)+' °C';$('ta').textContent=fmt(s.ambient_c,1)+' °C';
-$('vrms').textContent=fmt(s.features.rms*1000,1)+' mg';$('slev').textContent=fmt(s.features.total_level,1)+' dBFS';$('up').textContent=fmt(s.uptime_s/3600,1)+' h';
+$('bat').textContent=s.battery_v==null?'not measured':fmt(s.battery_v,2)+' V';$('vrms').textContent=fmt(s.features.rms*1000,1)+' mg';$('slev').textContent=fmt(s.features.total_level,1)+' dBFS';$('up').textContent=fmt(s.uptime_s/3600,1)+' h';
 $('ntf').textContent='Telegram: '+s.notify.telegram+' · MQTT: '+s.notify.mqtt;
 const n=s.network;$('net').textContent=n.connected?n.ip:(n.ap?'AP '+n.ap_ssid:'offline');
 $('feat').innerHTML=Object.entries(s.features).map(([k,v])=>'<tr><td>'+k+'</td><td>'+fmt(v,4)+'</td></tr>').join('');
@@ -96,7 +101,7 @@ async function events(){try{const e=await get('/api/events?n=30');
 $('events').innerHTML=e.events.map(v=>'<tr><td>'+when(v)+'</td><td>'+v.type+'</td><td>'+v.state+'</td><td>'+fmt(v.ewma)+'</td><td>'+(v.hint=='none'?'':v.hint+' ('+v.top_feature+' '+fmt(v.top_z,1)+' σ)')+'</td></tr>').join('');}catch(e){}}
 async function learn(a){if(a=='start'&&!confirm('Start learning? The machine must be OFF now.'))return;
 await fetch('/api/learn',{method:'POST',body:new URLSearchParams({action:a})});now()}
-async function loadcfg(){try{const c=await get('/api/config'),f=$('cfg');f.mains_hz.value=String(c.mains_hz);f.fixed_rotation_hz.value=c.fixed_rotation_hz;f.buzzer.value=c.buzzer?'1':'0';f.ssid.value=c.ssid;f.telegram_chat.value=c.telegram_chat;f.mqtt_uri.value=c.mqtt_uri;f.mqtt_user.value=c.mqtt_user;
+async function loadcfg(){try{const c=await get('/api/config'),f=$('cfg');f.mains_hz.value=String(c.mains_hz);f.fixed_rotation_hz.value=c.fixed_rotation_hz;f.buzzer.value=c.buzzer?'1':'0';f.ssid.value=c.ssid;f.power_cycle.value=c.power_cycle?'1':'0';f.cycle_s.value=c.cycle_s;f.measure_s.value=c.measure_s;f.motion_threshold.value=c.motion_threshold;f.battery_adc.value=c.battery_adc?'1':'0';f.telegram_chat.value=c.telegram_chat;f.mqtt_uri.value=c.mqtt_uri;f.mqtt_user.value=c.mqtt_user;
 f.telegram_token.placeholder=c.telegram_token_set?'set (empty keeps, - clears)':'not set'}catch(e){}}
 async function testalert(){await fetch('/api/notify/test',{method:'POST'});$('cfgmsg').textContent='Test queued; status updates in a few seconds.'}
 async function save(ev){ev.preventDefault();const r=await fetch('/api/config',{method:'POST',body:new URLSearchParams(new FormData($('cfg')))});

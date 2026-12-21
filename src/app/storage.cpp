@@ -190,6 +190,18 @@ Config config_load() {
     config.mqtt_uri = get_string(handle, "mqtt_uri");
     config.mqtt_user = get_string(handle, "mqtt_user");
     config.mqtt_password = get_string(handle, "mqtt_pw");
+    std::uint8_t flag = 0;
+    if (nvs_get_u8(handle, "pw_cycle", &flag) == ESP_OK) {
+        config.power_cycle = flag != 0;
+    }
+    if (nvs_get_u8(handle, "bat_adc", &flag) == ESP_OK) {
+        config.battery_adc = flag != 0;
+    }
+    if (nvs_get_u8(handle, "mot_thr", &flag) == ESP_OK) {
+        config.motion_threshold = flag;
+    }
+    nvs_get_u32(handle, "cycle_s", &config.cycle_s);
+    nvs_get_u32(handle, "measure_s", &config.measure_s);
     std::uint8_t buzzer = 1;
     if (nvs_get_u8(handle, "buzzer", &buzzer) == ESP_OK) {
         config.buzzer = buzzer != 0;
@@ -222,7 +234,12 @@ bool config_save(const Config& config) {
               nvs_set_str(handle, "tg_chat", config.telegram_chat.c_str()) == ESP_OK &&
               nvs_set_str(handle, "mqtt_uri", config.mqtt_uri.c_str()) == ESP_OK &&
               nvs_set_str(handle, "mqtt_user", config.mqtt_user.c_str()) == ESP_OK &&
-              nvs_set_str(handle, "mqtt_pw", config.mqtt_password.c_str()) == ESP_OK;
+              nvs_set_str(handle, "mqtt_pw", config.mqtt_password.c_str()) == ESP_OK &&
+              nvs_set_u8(handle, "pw_cycle", config.power_cycle ? 1 : 0) == ESP_OK &&
+              nvs_set_u8(handle, "bat_adc", config.battery_adc ? 1 : 0) == ESP_OK &&
+              nvs_set_u8(handle, "mot_thr", config.motion_threshold) == ESP_OK &&
+              nvs_set_u32(handle, "cycle_s", config.cycle_s) == ESP_OK &&
+              nvs_set_u32(handle, "measure_s", config.measure_s) == ESP_OK;
     ok = ok && nvs_commit(handle) == ESP_OK;
     nvs_close(handle);
     return ok;

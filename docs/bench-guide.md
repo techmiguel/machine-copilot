@@ -84,5 +84,6 @@ or hold BOOT for 3-10 s. The panel shows the phase and what to do:
 
 - One signature per fan speed: a speed change looks like drift.
 - Telegram and MQTT alerts are set up from the panel; see
-  [alerts.md](alerts.md). Battery modes (MC-C7) are a separate task.
+  [alerts.md](alerts.md). The battery cycle mode and its limits are in
+  [power.md](power.md); learn and run MC-T1/MC-T4 in continuous mode.
 - FFT time and CPU load per task are not measured yet (MC-C3b).

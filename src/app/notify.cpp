@@ -3,6 +3,8 @@
 #include <algorithm>
 #include <atomic>
 #include <cctype>
+#include <iterator>
+#include <utility>
 #include <cstdio>
 #include <vector>
 
@@ -203,7 +205,14 @@ void publish_discovery() {
         {"sensor", "ambient_temp", "Ambient temperature", "{{ value_json.ambient_c }}",
          ",\"device_class\":\"temperature\",\"unit_of_measurement\":\"°C\",\"state_class\":\"measurement\""},
     };
-    for (const Entity& entity : entities) {
+    const Entity battery = {"sensor", "battery", "Battery", "{{ value_json.battery_v }}",
+                            ",\"device_class\":\"voltage\",\"unit_of_measurement\":\"V\","
+                            "\"state_class\":\"measurement\""};
+    std::vector<Entity> all(std::begin(entities), std::end(entities));
+    if (config_copy().battery_adc) {
+        all.push_back(battery);  // only when the divider is fitted
+    }
+    for (const Entity& entity : all) {
         const std::string topic = std::string("homeassistant/") + entity.component +
                                   "/" + g_node + "/" + entity.object + "/config";
         const std::string payload =
@@ -276,10 +285,12 @@ void publish_state() {
     std::snprintf(payload, sizeof(payload),
                   "{\"state\":\"%s\",\"alarm\":%s,\"ewma\":%.3f,\"distance\":%.3f,"
                   "\"threshold_on\":%.3f,\"hint\":\"%s\",\"machine_c\":%.2f,"
-                  "\"ambient_c\":%.2f,\"model_ready\":%s,\"learn_phase\":\"%s\"}",
+                  "\"ambient_c\":%.2f,\"battery_v\":%.2f,\"model_ready\":%s,"
+                  "\"learn_phase\":\"%s\"}",
                   to_string(status.state), status.alarm ? "true" : "false",
                   status.ewma, status.distance, status.threshold_on,
                   to_string(status.hint), status.machine_c, status.ambient_c,
+                  status.battery_v,
                   status.model_ready ? "true" : "false", to_string(status.learn.phase));
     esp_mqtt_client_publish(g_mqtt, (g_base + "/state").c_str(), payload, 0, 0, 0);
 }
@@ -359,6 +370,25 @@ void notify_update_config(const Config& config) {
 
 void notify_request_test() {
     g_test_requested.store(true);
+}
+
+bool notify_has_pending(const Config& config) {
+    const bool telegram = !config.telegram_token.empty() && !config.telegram_chat.empty();
+    const bool mqtt = !config.mqtt_uri.empty();
+    for (const auto& [enabled, channel] :
+         {std::pair<bool, const char*>{telegram, kTelegramCursor},
+          std::pair<bool, const char*>{mqtt, kMqttCursor}}) {
+        std::uint32_t cursor = 0;
+        if (!enabled || !delivery_cursor_load(channel, cursor)) {
+            continue;
+        }
+        for (const EventEntry& event : pending_events(cursor)) {
+            if (event_is_alert(event.type)) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 std::string notify_summary() {
