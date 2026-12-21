@@ -11,6 +11,8 @@
 /src/CMakeLists.txt
 /sdkconfig
 /sdkconfig.old
+/sdkconfig.*
+!/sdkconfig.defaults
 /managed_components/
 
 # Python

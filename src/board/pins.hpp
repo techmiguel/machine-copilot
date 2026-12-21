@@ -16,6 +16,10 @@ inline constexpr gpio_num_t kImuScl = GPIO_NUM_9;
 inline constexpr gpio_num_t kImuInt = GPIO_NUM_7;
 
 inline constexpr gpio_num_t kBuzzer = GPIO_NUM_11;
+// Status LED through 330 Ohm to GND (high = on).
+inline constexpr gpio_num_t kStatusLed = GPIO_NUM_12;
+// The DevKitC BOOT button, active low; only read after boot.
+inline constexpr gpio_num_t kButton = GPIO_NUM_0;
 inline constexpr gpio_num_t kBatteryAdc = GPIO_NUM_10;
 
 inline constexpr adc_channel_t kMachineNtcChannel = ADC_CHANNEL_0;  // GPIO1

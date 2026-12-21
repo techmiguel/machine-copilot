@@ -11,10 +11,23 @@ features and their expected values. MC-C4 adds Welford, D near 1 on healthy
 synthetic data, the five-second spike and sustained-drift hysteresis cases,
 state transitions, learned thresholds and the model serialization round trip.
 
+`test/test_runtime/` (MC-C5) checks that the streaming audio accumulator gives
+exactly the batch features, the rotation estimate against a blade-pass tone and
+a mains line, the failure hints, the history and event record codecs, the flash
+record log (wrap-around, remount, a torn write after a power cut) and a full
+guided learning run on a synthetic machine (off baseline, rotation, three
+starts, `T_start`, validation thresholds).
+
 On Windows, PlatformIO uses the host MinGW toolchain. If MinGW is installed
 under a path containing spaces, the link step can fail while locating
-`default-manifest.o`; use a MinGW installation under a path without spaces or
-let the CI job run the native tests.
+`default-manifest.o`. Map the MinGW folder to a drive letter and point GCC at
+it, for example in Git Bash:
+
+```bash
+subst W: "C:\path with spaces\mingw64"   # from PowerShell or cmd
+export PATH="/w/bin:$PATH" GCC_EXEC_PREFIX="W:/lib/gcc/"
+pio test -e native
+```
 
 ## Python reference tests
 
@@ -54,11 +67,12 @@ pio run -e s3
 pio run -e s3_raw
 ```
 
-The `s3` environment targets the ESP32-S3 DevKitC-1 board with ESP-IDF 5.5.3
-through PlatformIO platform 6.13.0. The `s3_raw` environment adds the raw
-capture mode. The normal firmware currently prints a boot log; the raw
-environment initializes the microphone, IMU and both NTC channels and streams
-binary blocks over the native USB port.
+The `s3` environment targets the ESP32-S3 DevKitC-1 board (8 MB flash, custom
+`partitions.csv`) with ESP-IDF 5.5.3 through PlatformIO platform 6.13.0. It
+runs the monitoring firmware: sensors, features, guided learning, decision,
+LED/buzzer, flash logs and the web panel. The `s3_raw` environment adds the raw
+capture mode, which initializes the microphone, IMU and both NTC channels and
+streams binary blocks over the native USB port.
 
 The ESP-IDF builder also rejects whitespace in the PlatformIO core directory.
 On Windows, set `PLATFORMIO_CORE_DIR` to a path without spaces when the user

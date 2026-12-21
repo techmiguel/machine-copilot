@@ -3,9 +3,13 @@
 #if defined(MC_RAW_MODE)
 #include "raw/raw_capture.hpp"
 #else
-#include "esp_dsp.h"
+#include "app/alert.hpp"
+#include "app/decision.hpp"
+#include "app/net.hpp"
+#include "app/shared.hpp"
+#include "app/storage.hpp"
+#include "app/web.hpp"
 #include "esp_log.h"
-#include "mc/core/state_machine.hpp"
 #endif
 
 namespace mc::app {
@@ -15,14 +19,23 @@ void run() {
     mc::raw_capture::run();
 #else
     constexpr const char* kTag = "mc-app";
-    const mc::StateMachine machine;
+    init_shared();
+    if (!storage_init()) {
+        ESP_LOGE(kTag, "storage init failed: history and events are not kept");
+    }
+    const Config config = config_load();
 
-    ESP_LOGI(kTag, "boot: skeleton ready");
-    ESP_LOGI(kTag, "machine state: %s", mc::to_string(machine.state()));
-    ESP_LOGI(kTag, "sensor and decision tasks are not implemented yet");
-
-    // ESP-DSP is available through src/idf_component.yml. FFT processing is
-    // added in MC-C3.
+    // Local decision and alerts first: they never wait for the network.
+    if (!start_decision(config)) {
+        ESP_LOGE(kTag, "decision pipeline failed to start");
+    }
+    if (!start_alerts(config.buzzer)) {
+        ESP_LOGE(kTag, "alert task failed to start");
+    }
+    if (!start_network(config) || !start_web(config)) {
+        ESP_LOGE(kTag, "network or web server failed to start");
+    }
+    ESP_LOGI(kTag, "running");
 #endif
 }
 

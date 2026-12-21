@@ -100,6 +100,57 @@ double log_power(double power) {
     return 10.0 * std::log10(power + kSpectralPowerFloor);
 }
 
+// Removes the mean of each axis, keeps the axis with the highest AC energy,
+// applies the Hann window and returns its spectrum and sum of squares.
+void selected_axis_spectrum(const std::int16_t* samples, std::size_t sample_count,
+                            double lsb_per_g, std::vector<Complex>& spectrum,
+                            double& signal_square_sum) {
+    std::array<double, 3> mean{};
+    for (std::size_t index = 0; index < sample_count; ++index) {
+        for (std::size_t axis = 0; axis < 3; ++axis) {
+            mean[axis] += static_cast<double>(
+                              samples[index * 3U + axis]) /
+                          lsb_per_g;
+        }
+    }
+    for (double& value : mean) {
+        value /= static_cast<double>(sample_count);
+    }
+
+    std::array<double, 3> variance{};
+    for (std::size_t index = 0; index < sample_count; ++index) {
+        for (std::size_t axis = 0; axis < 3; ++axis) {
+            const double difference =
+                static_cast<double>(samples[index * 3U + axis]) / lsb_per_g -
+                mean[axis];
+            variance[axis] += difference * difference;
+        }
+    }
+    for (double& value : variance) {
+        value /= static_cast<double>(sample_count);
+    }
+
+    std::size_t selected_axis = 0;
+    if (variance[1] > variance[selected_axis]) {
+        selected_axis = 1;
+    }
+    if (variance[2] > variance[selected_axis]) {
+        selected_axis = 2;
+    }
+
+    const HannWindow& hann = hann_1024();
+    signal_square_sum = 0.0;
+    for (std::size_t index = 0; index < sample_count; ++index) {
+        const double value =
+            static_cast<double>(samples[index * 3U + selected_axis]) /
+                lsb_per_g -
+            mean[selected_axis];
+        signal_square_sum += value * value;
+        spectrum[index] = Complex(value * hann.values[index], 0.0);
+    }
+    dsp::fft_1024(spectrum.data());
+}
+
 }  // namespace
 
 std::size_t feature_count(SignalKind kind) noexcept {
@@ -136,13 +187,48 @@ FeatureVector combine_features(const AudioFeatures& audio,
     return values;
 }
 
-bool extract_audio_features(const std::int32_t* samples,
-                            std::size_t sample_count,
-                            AudioFeatures& features) {
-    if (samples == nullptr || sample_count != kAudioFeatureSamples) {
-        return false;
-    }
+AudioFeatureAccumulator::AudioFeatureAccumulator()
+    : spectrum_(dsp::kFftSize) {}
 
+void AudioFeatureAccumulator::reset() noexcept {
+    window_fill_ = 0;
+    received_ = 0;
+    frames_ = 0;
+    total_power_ = 0.0;
+    band_power_sum_.fill(0.0);
+    envelope_.fill(0.0);
+}
+
+bool AudioFeatureAccumulator::complete() const noexcept {
+    return received_ >= kAudioFeatureSamples;
+}
+
+std::size_t AudioFeatureAccumulator::push(const std::int32_t* samples,
+                                          std::size_t count) {
+    if (samples == nullptr) {
+        return 0;
+    }
+    const std::size_t accepted =
+        std::min(count, kAudioFeatureSamples - received_);
+    for (std::size_t index = 0; index < accepted; ++index) {
+        const double value =
+            static_cast<double>(samples[index]) / kAudioFullScale;
+        total_power_ += value * value;
+        window_[window_fill_++] = samples[index];
+        if (window_fill_ == dsp::kFftSize) {
+            if (frames_ < kAudioFftFrames) {
+                process_frame();
+            }
+            std::copy(window_.begin() + kAudioHopSize, window_.end(),
+                      window_.begin());
+            window_fill_ = dsp::kFftSize - kAudioHopSize;
+        }
+    }
+    received_ += accepted;
+    return accepted;
+}
+
+void AudioFeatureAccumulator::process_frame() {
     const HannWindow& hann = hann_1024();
     const double frequency_resolution =
         static_cast<double>(kAudioSampleRateHz) /
@@ -150,58 +236,60 @@ bool extract_audio_features(const std::int32_t* samples,
     const double power_scale =
         2.0 / (static_cast<double>(dsp::kFftSize) * hann.sum_squares);
 
-    double total_power = 0.0;
-    for (std::size_t index = 0; index < sample_count; ++index) {
+    for (std::size_t index = 0; index < dsp::kFftSize; ++index) {
         const double value =
-            static_cast<double>(samples[index]) / kAudioFullScale;
-        total_power += value * value;
+            static_cast<double>(window_[index]) / kAudioFullScale;
+        spectrum_[index] = Complex(value * hann.values[index], 0.0);
+    }
+    dsp::fft_1024(spectrum_.data());
+
+    std::array<double, kAudioBandCount> frame_band_power{};
+    for (std::size_t bin = 1; bin < dsp::kFftSize / 2; ++bin) {
+        const int band = audio_band_for_frequency(
+            static_cast<double>(bin) * frequency_resolution);
+        if (band < 0) {
+            continue;
+        }
+        frame_band_power[static_cast<std::size_t>(band)] +=
+            power_scale * std::norm(spectrum_[bin]);
     }
 
-    std::array<double, kAudioBandCount> band_power_sum{};
-    std::array<double, kAudioFftFrames> envelope{};
-    std::vector<Complex> spectrum(dsp::kFftSize);
-
-    for (std::size_t frame = 0; frame < kAudioFftFrames; ++frame) {
-        const std::size_t start = frame * kAudioHopSize;
-        for (std::size_t index = 0; index < dsp::kFftSize; ++index) {
-            const double value =
-                static_cast<double>(samples[start + index]) / kAudioFullScale;
-            spectrum[index] = Complex(value * hann.values[index], 0.0);
-        }
-        dsp::fft_1024(spectrum.data());
-
-        std::array<double, kAudioBandCount> frame_band_power{};
-        for (std::size_t bin = 1; bin < dsp::kFftSize / 2; ++bin) {
-            const int band = audio_band_for_frequency(
-                static_cast<double>(bin) * frequency_resolution);
-            if (band < 0) {
-                continue;
-            }
-            frame_band_power[static_cast<std::size_t>(band)] +=
-                power_scale * std::norm(spectrum[bin]);
-        }
-
-        double band_total = 0.0;
-        for (std::size_t band = 0; band < kAudioBandCount; ++band) {
-            band_power_sum[band] += frame_band_power[band];
-            band_total += frame_band_power[band];
-        }
-        envelope[frame] = std::sqrt(band_total);
+    double band_total = 0.0;
+    for (std::size_t band = 0; band < kAudioBandCount; ++band) {
+        band_power_sum_[band] += frame_band_power[band];
+        band_total += frame_band_power[band];
     }
+    envelope_[frames_++] = std::sqrt(band_total);
+}
 
+bool AudioFeatureAccumulator::result(AudioFeatures& features) const noexcept {
+    if (!complete()) {
+        return false;
+    }
     AudioFeatures result;
     for (std::size_t band = 0; band < kAudioBandCount; ++band) {
         const double mean_power =
-            band_power_sum[band] / static_cast<double>(kAudioFftFrames);
+            band_power_sum_[band] / static_cast<double>(kAudioFftFrames);
         result.band_log_energy[band] =
             static_cast<float>(log_power(mean_power));
     }
-    result.total_level = static_cast<float>(
-        log_power(total_power / static_cast<double>(sample_count)));
+    result.total_level = static_cast<float>(log_power(
+        total_power_ / static_cast<double>(kAudioFeatureSamples)));
     result.envelope_kurtosis = static_cast<float>(
-        envelope_kurtosis(envelope.data(), envelope.size()));
+        envelope_kurtosis(envelope_.data(), envelope_.size()));
     features = result;
     return true;
+}
+
+bool extract_audio_features(const std::int32_t* samples,
+                            std::size_t sample_count,
+                            AudioFeatures& features) {
+    if (samples == nullptr || sample_count != kAudioFeatureSamples) {
+        return false;
+    }
+    AudioFeatureAccumulator accumulator;
+    accumulator.push(samples, sample_count);
+    return accumulator.result(features);
 }
 
 bool extract_vibration_features(const std::int16_t* samples,
@@ -214,55 +302,11 @@ bool extract_vibration_features(const std::int16_t* samples,
         return false;
     }
 
-    std::array<double, 3> mean{};
-    for (std::size_t index = 0; index < sample_count; ++index) {
-        for (std::size_t axis = 0; axis < 3; ++axis) {
-            mean[axis] += static_cast<double>(
-                              samples[index * 3U + axis]) /
-                          lsb_per_g;
-        }
-    }
-    for (double& value : mean) {
-        value /= static_cast<double>(sample_count);
-    }
-
-    std::array<double, 3> variance{};
-    for (std::size_t index = 0; index < sample_count; ++index) {
-        for (std::size_t axis = 0; axis < 3; ++axis) {
-            const double difference =
-                static_cast<double>(samples[index * 3U + axis]) / lsb_per_g -
-                mean[axis];
-            variance[axis] += difference * difference;
-        }
-    }
-    for (double& value : variance) {
-        value /= static_cast<double>(sample_count);
-    }
-
-    std::size_t selected_axis = 0;
-    if (variance[1] > variance[selected_axis]) {
-        selected_axis = 1;
-    }
-    if (variance[2] > variance[selected_axis]) {
-        selected_axis = 2;
-    }
-
-    std::vector<double> signal(sample_count);
     double signal_square_sum = 0.0;
-    for (std::size_t index = 0; index < sample_count; ++index) {
-        signal[index] =
-            static_cast<double>(samples[index * 3U + selected_axis]) /
-                lsb_per_g -
-            mean[selected_axis];
-        signal_square_sum += signal[index] * signal[index];
-    }
-
-    const HannWindow& hann = hann_1024();
     std::vector<Complex> spectrum(dsp::kFftSize);
-    for (std::size_t index = 0; index < dsp::kFftSize; ++index) {
-        spectrum[index] = Complex(signal[index] * hann.values[index], 0.0);
-    }
-    dsp::fft_1024(spectrum.data());
+    selected_axis_spectrum(samples, sample_count, lsb_per_g, spectrum,
+                           signal_square_sum);
+    const HannWindow& hann = hann_1024();
 
     const double frequency_resolution =
         static_cast<double>(kVibrationSampleRateHz) /
@@ -316,6 +360,81 @@ bool extract_vibration_features(const std::int16_t* samples,
     result.rms = static_cast<float>(
         std::sqrt(signal_square_sum / static_cast<double>(sample_count)));
     features = result;
+    return true;
+}
+
+bool estimate_rotation_hz(const std::int16_t* samples,
+                          std::size_t sample_count, double lsb_per_g,
+                          double mains_hz, double& rotation_hz) {
+    if (samples == nullptr || sample_count != kVibrationWindowSize ||
+        !(lsb_per_g > 0.0) || !std::isfinite(lsb_per_g)) {
+        return false;
+    }
+    double square_sum = 0.0;
+    std::vector<Complex> spectrum(dsp::kFftSize);
+    selected_axis_spectrum(samples, sample_count, lsb_per_g, spectrum,
+                           square_sum);
+
+    const double resolution = static_cast<double>(kVibrationSampleRateHz) /
+                              static_cast<double>(dsp::kFftSize);
+    auto excluded = [&](double frequency) {
+        if (!(mains_hz > 0.0)) {
+            return false;
+        }
+        return std::abs(frequency - mains_hz) <= 1.0 ||
+               std::abs(frequency - 2.0 * mains_hz) <= 1.0;
+    };
+    const auto low_bin = static_cast<std::size_t>(
+        std::ceil(kRotationSearchLowHz / resolution));
+    const auto high_bin = static_cast<std::size_t>(
+        std::floor(kRotationSearchHighHz / resolution));
+
+    std::size_t peak = 0;
+    double peak_magnitude = 0.0;
+    for (std::size_t bin = low_bin; bin <= high_bin; ++bin) {
+        const double frequency = static_cast<double>(bin) * resolution;
+        const double magnitude = std::abs(spectrum[bin]);
+        if (!excluded(frequency) && magnitude > peak_magnitude) {
+            peak = bin;
+            peak_magnitude = magnitude;
+        }
+    }
+    if (peak == 0 || !(peak_magnitude > 0.0)) {
+        return false;
+    }
+
+    // Lowest subharmonic first, so 1x wins over a blade-pass multiple.
+    for (std::size_t divisor = 5; divisor >= 2; --divisor) {
+        const double target = static_cast<double>(peak) /
+                              static_cast<double>(divisor);
+        const auto center = static_cast<std::size_t>(std::floor(target + 0.5));
+        if (static_cast<double>(center) * resolution < kRotationSearchLowHz) {
+            continue;
+        }
+        std::size_t best = 0;
+        double best_magnitude = 0.0;
+        for (std::size_t bin = center - 1; bin <= center + 1; ++bin) {
+            const double magnitude = std::abs(spectrum[bin]);
+            if (bin >= low_bin && magnitude > best_magnitude &&
+                !excluded(static_cast<double>(bin) * resolution)) {
+                best = bin;
+                best_magnitude = magnitude;
+            }
+        }
+        if (best != 0 &&
+            best_magnitude >= kRotationSubharmonicRatio * peak_magnitude) {
+            peak = best;
+            peak_magnitude = best_magnitude;
+            break;
+        }
+    }
+
+    const double left = std::abs(spectrum[peak - 1]);
+    const double right = std::abs(spectrum[peak + 1]);
+    const double curvature = left - 2.0 * peak_magnitude + right;
+    const double offset =
+        curvature < 0.0 ? 0.5 * (left - right) / curvature : 0.0;
+    rotation_hz = (static_cast<double>(peak) + offset) * resolution;
     return true;
 }
 

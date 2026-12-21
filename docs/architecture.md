@@ -1,8 +1,9 @@
 # Architecture
 
-Status: v1 design baseline. The repository currently contains the build
-skeleton and interfaces; the signal chain is implemented in the tasks listed
-at the end of this document.
+Status: v1 design baseline. The `s3` firmware runs the whole local chain
+(sensors, features, learning, decision, LED/buzzer, logs, web panel) since
+MC-C5; it has not been run on the prototype yet. Telegram/MQTT (MC-C6) and the
+battery modes (MC-C7) follow.
 
 ## Summary
 
@@ -44,7 +45,24 @@ state, with hysteresis. It is not a neural network.
   [features.md](features.md). The current portable implementation uses its own
   FFT for native tests; the ESP32 path still has to be timed with esp-dsp.
 - The portable signature, scoring, hysteresis, state and persistence model is
-  described in [model.md](model.md). The NVS and HTTP integration is not done.
+  described in [model.md](model.md); the panel, the API and the storage layout
+  in [web-api.md](web-api.md); the bench procedure in
+  [bench-guide.md](bench-guide.md).
+
+### Firmware tasks (`s3`)
+
+| Task | Core | Job |
+|---|---|---|
+| `audio` | 1 | Reads 10 ms I2S blocks and feeds `AudioFeatureAccumulator`, which keeps one 1024-sample window instead of the whole second; posts one audio feature set per second. That post is the 1 Hz clock |
+| `vib` | 1 | Polls the MPU6050 FIFO every 50 ms into a 1024-sample ring; reads both NTCs once per second into a 60 s ring |
+| `decision` | 1 | Vibration and temperature features, learner or state machine + scorer + hysteresis, events, one history record per minute |
+| `alert` | 0 | LED, buzzer, BOOT button |
+| `httpd`, Wi-Fi | 0 | Panel and API; never on the decision path |
+
+The FFT runs in float with esp-dsp (`src/drivers/fft_esp.cpp`, selected with
+`MC_FFT_EXTERNAL`) because the S3 has no double-precision FPU; the rest of the
+feature code keeps the double arithmetic of the host build. Their timing on the
+board is MC-C3b.
 
 ## Sensors and features
 
@@ -88,11 +106,11 @@ signature code is complete.
 
 ## Local decision and networking
 
-The local LED and buzzer are driven without network access. Events are queued
-persistently so they can be delivered after a network outage. The storage ring
-is designed to keep roughly one record per minute (~16 bytes) in a LittleFS
-ring; the web panel, MQTT with Home Assistant discovery and Telegram delivery
-are added in the later tasks.
+The local LED and buzzer are driven without network access. Events are logged
+in flash first, so they can be delivered after a network outage. History is
+one 16-byte record per minute in a raw 1 MB flash log (about 45 days), not in
+LittleFS; [web-api.md](web-api.md) explains why. MQTT with Home Assistant
+discovery and Telegram delivery are added in MC-C6.
 
 ## Energy modes
 
@@ -118,7 +136,7 @@ estimate; measured values replace it in MC-T3.
 | MC-C2 | Raw sensor capture and serial recording tool |
 | MC-C3 | Feature extraction in C++ and Python, golden test |
 | MC-C4 | States, signature, scoring, hysteresis and persistence |
-| MC-C5 | Storage, web panel and security |
+| MC-C5 | Runtime pipeline, guided learning, storage, web panel and security |
 | MC-C6 | Telegram and MQTT notifications |
 | MC-C7 | Battery modes and wake-on-motion |
 | MC-T1 | Fan demonstration and blind listening test |
