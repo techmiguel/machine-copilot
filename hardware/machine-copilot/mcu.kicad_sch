@@ -3603,146 +3603,6 @@
 		)
 		(uuid "a772f04e-c555-4b26-a263-75aa37d875ec")
 	)
-	(label "GND"
-		(at 35.56 119.38 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b57a3b9f-585b-451f-aa93-5c000b882da2")
-	)
-	(label "GND"
-		(at 27.94 119.38 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "9ecb88d2-7e5f-4028-b3a1-1101da1c6c39")
-	)
-	(label "GND"
-		(at 63.5 120.65 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d0458ee8-89e2-4053-99d1-fab54b67918d")
-	)
-	(label "GND"
-		(at 71.12 120.65 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "be125709-e3ff-4c6f-8eb9-d550787a82b3")
-	)
-	(label "GND"
-		(at 91.44 106.68 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "0243f7df-7f1b-4052-bfdd-170ba6b36648")
-	)
-	(label "GND"
-		(at 147.32 129.54 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c163fe90-94ce-4449-9984-ad06c51b6eee")
-	)
-	(label "GND"
-		(at 175.26 62.23 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "053d2a15-08ef-444b-a8dc-620047c3b258")
-	)
-	(label "GND"
-		(at 182.88 62.23 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a3e2d470-fb90-456c-858c-a137264c36e7")
-	)
-	(label "GND"
-		(at 93.98 82.55 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "52e90a01-1080-4af1-94ff-708773da4e1a")
-	)
-	(label "GND"
-		(at 106.68 91.44 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "dca7f3f5-2d8e-42c7-8d19-cce24357f081")
-	)
-	(label "GND"
-		(at 114.3 91.44 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a2f91e43-7df7-454c-a449-e5e0e2d8f4f0")
-	)
-	(label "GND"
-		(at 88.9 143.51 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "369ba675-b220-461c-aace-3e037e260393")
-	)
-	(label "GND"
-		(at 213.36 128.27 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "42a78f74-8ef5-4f65-9590-50b5ec20a289")
-	)
-	(label "GND"
-		(at 223.52 128.27 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "76fafc72-7baf-48fe-bd3e-019ef4223707")
-	)
 	(label "CC1"
 		(at 50.8 86.36 0)
 		(effects
@@ -4033,56 +3893,6 @@
 		)
 		(uuid "71ff4e0d-640e-4ed2-a791-6972cf4e0986")
 	)
-	(label "+3V3"
-		(at 147.32 73.66 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7b0eec6b-ccb5-47a0-af9e-a095db237f9c")
-	)
-	(label "+3V3"
-		(at 175.26 54.61 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ded03dca-c978-4aa6-9473-fa78a9507d13")
-	)
-	(label "+3V3"
-		(at 101.6 59.69 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3343530a-5692-4a93-bd43-ff590a717ac2")
-	)
-	(label "+3V3"
-		(at 119.38 59.69 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f4981b83-8570-40b5-b333-c8e4148cac3e")
-	)
-	(label "VBUS"
-		(at 50.8 81.28 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e8f11423-1e91-4253-a2f2-56c208f1330e")
-	)
 	(global_label "NTC_MACHINE"
 		(shape input)
 		(at 129.54 86.36 180)
@@ -4215,6 +4025,215 @@
 		)
 		(uuid "64fcde85-858e-4d24-b4bb-1b47f5fd109e")
 	)
+	(global_label "GND"
+		(shape passive)
+		(at 35.56 119.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1c130adf-7a4e-455c-b612-a2fb2c49d517")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 27.94 119.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "91cd1438-2230-4767-8bef-a39d20406064")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 63.5 120.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5dc929ef-6cf1-41ed-af50-9ccf0b7d89ad")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 71.12 120.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ea53410c-f27d-4775-a5f5-f444e98d5ade")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 91.44 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "25594cd9-a4c6-4e68-929b-ceefad18e2d1")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 147.32 129.54 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "01e5459f-28c6-4d69-9c1a-5c9557338bd5")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 175.26 62.23 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a1f8e4e9-3fa9-4b95-92a9-24cd0bc07c25")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 182.88 62.23 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b92b9c83-4a0e-4441-8c01-2acade823f78")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 93.98 82.55 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3aa7face-0fa2-4e71-870b-12762525f324")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 106.68 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9b320ecc-d904-4946-a208-0823e5c67583")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 114.3 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2f318be3-471d-4995-8441-9e8e48c69eb6")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 88.9 143.51 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a5246f80-4db2-4d17-b95b-31db17708ca8")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 213.36 128.27 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5ded61a0-25ac-4b25-bead-fd3976ad6b77")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 223.52 128.27 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8bd8350b-edea-46ab-a730-9e310f72ec7a")
+	)
+	(global_label "+3V3"
+		(shape passive)
+		(at 147.32 73.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "38b15cf6-8bb9-4f7e-9810-c0c3a2980756")
+	)
+	(global_label "+3V3"
+		(shape passive)
+		(at 175.26 54.61 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "03c338e0-a370-4bd5-8e90-ae1038292caf")
+	)
+	(global_label "+3V3"
+		(shape passive)
+		(at 101.6 59.69 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a6c57cc4-a35e-4ebc-bfe6-39e68d912784")
+	)
+	(global_label "+3V3"
+		(shape passive)
+		(at 119.38 59.69 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "538ad75d-1d24-44d3-b27b-3a616d0c06ed")
+	)
+	(global_label "VBUS"
+		(shape passive)
+		(at 50.8 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "af8e1667-6195-47cd-b58c-25dac6ab27e8")
+	)
 	(symbol
 		(lib_id "RF_Module:ESP32-S3-WROOM-1")
 		(at 147.32 101.6 0)
@@ -4266,15 +4285,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
-					(reference "U5")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C2913201"
 			(at 147.32 101.6 0)
 			(hide yes)
@@ -4283,7 +4293,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
+					(reference "U5")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Connector:USB_C_Receptacle_USB2.0_16P")
 		(at 35.56 96.52 0)
@@ -4335,15 +4354,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
-					(reference "J1")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C165948"
 			(at 35.56 96.52 0)
 			(hide yes)
@@ -4352,7 +4362,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 63.5 116.84 0)
@@ -4404,15 +4423,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
-					(reference "R1")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C25905"
 			(at 63.5 116.84 0)
 			(hide yes)
@@ -4421,7 +4431,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
+					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 71.12 116.84 0)
@@ -4473,15 +4492,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
-					(reference "R2")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C25905"
 			(at 71.12 116.84 0)
 			(hide yes)
@@ -4490,7 +4500,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
+					(reference "R2")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Power_Protection:USBLC6-2SC6")
 		(at 91.44 99.06 0)
@@ -4544,15 +4563,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
-					(reference "U1")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C7519"
 			(at 91.44 99.06 0)
 			(hide yes)
@@ -4561,7 +4571,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
+					(reference "U1")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 175.26 58.42 0)
@@ -4615,15 +4634,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
-					(reference "C12")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C45783"
 			(at 175.26 58.42 0)
 			(hide yes)
@@ -4632,7 +4642,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
+					(reference "C12")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 182.88 58.42 0)
@@ -4686,15 +4705,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
-					(reference "C13")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C1525"
 			(at 182.88 58.42 0)
 			(hide yes)
@@ -4703,7 +4713,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
+					(reference "C13")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 101.6 63.5 0)
@@ -4755,15 +4774,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
-					(reference "R11")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C25744"
 			(at 101.6 63.5 0)
 			(hide yes)
@@ -4772,7 +4782,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
+					(reference "R11")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 93.98 78.74 0)
@@ -4826,15 +4845,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
-					(reference "C14")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C52923"
 			(at 93.98 78.74 0)
 			(hide yes)
@@ -4843,7 +4853,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
+					(reference "C14")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Switch:SW_Push")
 		(at 106.68 86.36 90)
@@ -4896,15 +4915,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
-					(reference "SW1")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C318884"
 			(at 106.68 86.36 0)
 			(hide yes)
@@ -4913,7 +4923,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
+					(reference "SW1")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 119.38 63.5 0)
@@ -4965,15 +4984,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
-					(reference "R12")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C25744"
 			(at 119.38 63.5 0)
 			(hide yes)
@@ -4982,7 +4992,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
+					(reference "R12")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Switch:SW_Push")
 		(at 114.3 86.36 90)
@@ -5035,15 +5054,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
-					(reference "SW2")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C318884"
 			(at 114.3 86.36 0)
 			(hide yes)
@@ -5052,7 +5062,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
+					(reference "SW2")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 100.33 139.7 90)
@@ -5104,15 +5123,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
-					(reference "R13")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C11702"
 			(at 100.33 139.7 0)
 			(hide yes)
@@ -5121,7 +5131,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
+					(reference "R13")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:LED")
 		(at 88.9 147.32 270)
@@ -5173,15 +5192,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
-					(reference "D7")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C2286"
 			(at 88.9 147.32 0)
 			(hide yes)
@@ -5190,7 +5200,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
+					(reference "D7")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 213.36 106.68 0)
@@ -5242,15 +5261,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
-					(reference "R9")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C26083"
 			(at 213.36 106.68 0)
 			(hide yes)
@@ -5259,7 +5269,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
+					(reference "R9")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 213.36 124.46 0)
@@ -5311,15 +5330,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
-					(reference "R10")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C26083"
 			(at 213.36 124.46 0)
 			(hide yes)
@@ -5328,7 +5338,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
+					(reference "R10")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 223.52 124.46 0)
@@ -5382,15 +5401,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
-					(reference "C11")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C1525"
 			(at 223.52 124.46 0)
 			(hide yes)
@@ -5399,7 +5409,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/95186f67-d9b3-4ff6-9492-5ddcf867c69e"
+					(reference "C11")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "power:GND")
 		(at 223.52 128.27 0)

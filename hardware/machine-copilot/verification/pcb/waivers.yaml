@@ -10,11 +10,3 @@ waivers:
      reason: "C15 is the decoupling capacitor of MK1 pin 5 (microphone), about 2 mm from the pad. The check only looks for a nearby U-prefixed part."}
   - {check: PCB-ZONE-001, key: 32afec99f9, date: "2026-12-21", by: "MC-H1 layout, pending review",
      reason: "Numeric sliver of the zone fill between GND_TOP and GND_MIC, 2.4e-8 mm2, over the MK1 ground ring. Too small to exist as copper."}
-  - {check: PCB-ERC-001, key: d56926027b, date: "2026-12-21", by: "MC-H1 layout, pending review",
-     reason: "Local labels named +BATT sit on the same net as the +BATT power symbol. Reported by KiCad 10.0.9 in CI, not by 10.0.5; the netlist and the PCB have a single +BATT net, so nothing is split."}
-  - {check: PCB-ERC-001, key: e795f24ed3, date: "2026-12-21", by: "MC-H1 layout, pending review",
-     reason: "Local labels named +3V3 sit on the same net as the +3V3 power symbol. Reported by KiCad 10.0.9 in CI, not by 10.0.5; the netlist and the PCB have a single +3V3 net, so nothing is split."}
-  - {check: PCB-ERC-001, key: 094b6ecfd1, date: "2026-12-21", by: "MC-H1 layout, pending review",
-     reason: "Local labels named VBUS sit on the same net as the VBUS power symbol. Reported by KiCad 10.0.9 in CI, not by 10.0.5; the netlist and the PCB have a single VBUS net, so nothing is split."}
-  - {check: PCB-ERC-001, key: eb9079e4a6, date: "2026-12-21", by: "MC-H1 layout, pending review",
-     reason: "Local labels named GND sit on the same net as the GND power symbol. Reported by KiCad 10.0.9 in CI, not by 10.0.5; the netlist and the PCB have a single GND net, so nothing is split."}

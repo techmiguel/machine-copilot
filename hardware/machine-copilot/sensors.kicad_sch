@@ -392,335 +392,334 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol
-		  "machine-copilot:ICM-42688-P"
-		  (pin_names
-		    (offset 1.016)
-		  )
-		  (exclude_from_sim no)
-		  (in_bom yes)
-		  (on_board yes)
-		  (in_pos_files yes)
-		  (duplicate_pin_numbers_are_jumpers no)
-		  (property "Reference" "U"
-		    (at 0 12.7000 0)
-		    (show_name no)
-		    (do_not_autoplace no)
-		    (effects
-		      (font
-		        (size 1.27 1.27)
-		      )
-		    )
-		  )
-		  (property "Value" "ICM-42688-P"
-		    (at 0 -15.2400 0)
-		    (show_name no)
-		    (do_not_autoplace no)
-		    (effects
-		      (font
-		        (size 1.27 1.27)
-		      )
-		    )
-		  )
-		  (property "Footprint" ""
-		    (at 0 0 0)
-		    (show_name no)
-		    (do_not_autoplace no)
-		    (hide yes)
-		    (effects
-		      (font
-		        (size 1.27 1.27)
-		      )
-		    )
-		  )
-		  (property "Datasheet" "https://invensense.tdk.com/wp-content/uploads/2020/04/ds-000347_icm-42688-p-datasheet.pdf"
-		    (at 0 0 0)
-		    (show_name no)
-		    (do_not_autoplace no)
-		    (hide yes)
-		    (effects
-		      (font
-		        (size 1.27 1.27)
-		      )
-		    )
-		  )
-		  (property "Description" ""
-		    (at 0 0 0)
-		    (show_name no)
-		    (do_not_autoplace no)
-		    (hide yes)
-		    (effects
-		      (font
-		        (size 1.27 1.27)
-		      )
-		    )
-		  )
-		  (symbol "ICM-42688-P_0_1"
-		    (rectangle
-		      (start -13.9700 -12.7000)
-		      (end 13.9700 10.1600)
-		      (stroke
-		        (width 0.254)
-		        (type default)
-		      )
-		      (fill
-		        (type background)
-		      )
-		    )
-		    (pin input line
-		      (at -16.51 5.08 0)
-		      (length 2.54)
-		      (name "AP_SDI"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		      (number "14"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		    )
-		    (pin input line
-		      (at -16.51 2.54 0)
-		      (length 2.54)
-		      (name "AP_SCLK"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		      (number "13"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		    )
-		    (pin input line
-		      (at -16.51 0 0)
-		      (length 2.54)
-		      (name "AP_CS"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		      (number "12"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		    )
-		    (pin output line
-		      (at -16.51 -2.54 0)
-		      (length 2.54)
-		      (name "AP_SDO"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		      (number "1"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		    )
-		    (pin output line
-		      (at 16.51 5.08 180)
-		      (length 2.54)
-		      (name "INT1"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		      (number "4"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		    )
-		    (pin input line
-		      (at 16.51 2.54 180)
-		      (length 2.54)
-		      (name "INT2/FSYNC"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		      (number "9"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		    )
-		    (pin passive line
-		      (at 16.51 -2.54 180)
-		      (length 2.54)
-		      (name "RESV"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		      (number "2"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		    )
-		    (pin passive line
-		      (at 16.51 -5.08 180)
-		      (length 2.54)
-		      (name "RESV"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		      (number "3"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		    )
-		    (pin passive line
-		      (at 16.51 -7.62 180)
-		      (length 2.54)
-		      (name "RESV"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		      (number "10"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		    )
-		    (pin passive line
-		      (at 16.51 -10.16 180)
-		      (length 2.54)
-		      (name "RESV"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		      (number "11"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		    )
-		    (pin power_in line
-		      (at -2.54 12.7 270)
-		      (length 2.54)
-		      (name "VDD"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		      (number "8"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		    )
-		    (pin power_in line
-		      (at 2.54 12.7 270)
-		      (length 2.54)
-		      (name "VDDIO"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		      (number "5"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		    )
-		    (pin power_in line
-		      (at -2.54 -15.24 90)
-		      (length 2.54)
-		      (name "GND"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		      (number "6"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		    )
-		    (pin passive line
-		      (at 2.54 -15.24 90)
-		      (length 2.54)
-		      (name "RESV_GND"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		      (number "7"
-		        (effects
-		          (font
-		            (size 1.27 1.27)
-		          )
-		        )
-		      )
-		    )
-		  )
-		  (embedded_fonts no)
+		(symbol "machine-copilot:ICM-42688-P"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 0 12.7000 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "ICM-42688-P"
+				(at 0 -15.2400 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://invensense.tdk.com/wp-content/uploads/2020/04/ds-000347_icm-42688-p-datasheet.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "ICM-42688-P_0_1"
+				(rectangle
+					(start -13.9700 -12.7000)
+					(end 13.9700 10.1600)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -16.51 5.08 0)
+					(length 2.54)
+					(name "AP_SDI"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -16.51 2.54 0)
+					(length 2.54)
+					(name "AP_SCLK"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -16.51 0 0)
+					(length 2.54)
+					(name "AP_CS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -16.51 -2.54 0)
+					(length 2.54)
+					(name "AP_SDO"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 16.51 5.08 180)
+					(length 2.54)
+					(name "INT1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 16.51 2.54 180)
+					(length 2.54)
+					(name "INT2/FSYNC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 16.51 -2.54 180)
+					(length 2.54)
+					(name "RESV"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 16.51 -5.08 180)
+					(length 2.54)
+					(name "RESV"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 16.51 -7.62 180)
+					(length 2.54)
+					(name "RESV"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 16.51 -10.16 180)
+					(length 2.54)
+					(name "RESV"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -2.54 12.7 270)
+					(length 2.54)
+					(name "VDD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 2.54 12.7 270)
+					(length 2.54)
+					(name "VDDIO"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -2.54 -15.24 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -15.24 90)
+					(length 2.54)
+					(name "RESV_GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
 		)
 		(symbol "Device:Thermistor_NTC"
 			(pin_numbers
@@ -2311,196 +2310,6 @@
 		)
 		(uuid "5cbacb91-7049-421c-a2c6-821c435df107")
 	)
-	(label "GND"
-		(at 60.96 68.58 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1fd20523-8fdd-4249-9edf-51c36a2f54d9")
-	)
-	(label "GND"
-		(at 50.8 58.42 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "4a8da02b-71a8-40cb-a2ad-9a29af0202d3")
-	)
-	(label "GND"
-		(at 76.2 52.07 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "21738818-95e5-4a6a-a788-97353bc2394a")
-	)
-	(label "GND"
-		(at 144.78 81.28 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1b6b06c0-91e4-4930-bb33-6d9ee171cddc")
-	)
-	(label "GND"
-		(at 149.86 81.28 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f94f09db-4ab5-42f1-b45b-d0d4f57218b2")
-	)
-	(label "GND"
-		(at 163.83 63.5 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8fb6d309-8d25-4d52-bf28-cf9cbe768692")
-	)
-	(label "GND"
-		(at 163.83 68.58 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b1c6d770-a909-4a7a-979c-c715f640d623")
-	)
-	(label "GND"
-		(at 163.83 71.12 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a6344013-c179-4260-bfe8-41c71aec15f8")
-	)
-	(label "GND"
-		(at 163.83 73.66 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "88d50301-f017-491b-a0f2-dcffaec0f8b8")
-	)
-	(label "GND"
-		(at 163.83 76.2 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f202ffa9-7c46-4f02-98b3-4c767ec75cb1")
-	)
-	(label "GND"
-		(at 176.53 44.45 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f5048935-175e-4b39-a7c7-f5c92ae6ca0e")
-	)
-	(label "GND"
-		(at 184.15 44.45 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "479b628d-ed08-4988-b133-2672053abf6b")
-	)
-	(label "GND"
-		(at 191.77 44.45 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f162e000-d02a-4d4b-9662-d6b1bcf0009a")
-	)
-	(label "GND"
-		(at 60.96 138.43 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "19643c53-8300-4c6e-8146-80d5a051243f")
-	)
-	(label "GND"
-		(at 73.66 138.43 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "417ee71f-6b6e-47df-8924-eed17e5ddef2")
-	)
-	(label "GND"
-		(at 109.22 134.62 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "bacb7346-f5af-472c-a93c-0ba405867a2a")
-	)
-	(label "GND"
-		(at 93.98 140.97 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5566735b-f2e4-480b-9dab-ca1f2fdf8aad")
-	)
-	(label "GND"
-		(at 175.26 142.24 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ba7b0966-a0dc-47eb-9bc9-64f19ac7a46b")
-	)
-	(label "GND"
-		(at 162.56 151.13 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "aad89c64-cd75-4913-a08e-84802e77610e")
-	)
 	(label "BZ_N"
 		(at 175.26 119.38 180)
 		(effects
@@ -2560,86 +2369,6 @@
 			(justify left bottom)
 		)
 		(uuid "70d8eb37-4d25-4a4f-97bf-a74935cc683f")
-	)
-	(label "+3V3"
-		(at 60.96 53.34 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6b722e80-5187-48dd-a52a-0c187a254fcc")
-	)
-	(label "+3V3"
-		(at 76.2 44.45 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "af72be03-7331-42d9-b072-d965951ee752")
-	)
-	(label "+3V3"
-		(at 144.78 53.34 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2a9e29c7-8ab9-4ef5-aac9-45faf2e73ea4")
-	)
-	(label "+3V3"
-		(at 149.86 53.34 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d48eeebb-30f0-4e91-9e5d-ddd746b63cb8")
-	)
-	(label "+3V3"
-		(at 176.53 36.83 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7a8fa13a-6f0a-480a-aef4-5b792635d96e")
-	)
-	(label "+3V3"
-		(at 184.15 36.83 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "581af9e1-7ff0-4692-baca-e6923a464714")
-	)
-	(label "+3V3"
-		(at 175.26 114.3 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "8a24f257-8011-4808-8ec0-107850ed1349")
-	)
-	(label "+3V3"
-		(at 165.1 120.65 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c6279c34-8815-4187-a366-86d80352e5c6")
 	)
 	(global_label "MIC_SCK"
 		(shape input)
@@ -2828,6 +2557,303 @@
 		)
 		(uuid "dec2ba31-13b2-4d47-b9ef-d0132cf13c3c")
 	)
+	(global_label "GND"
+		(shape passive)
+		(at 60.96 68.58 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "0a8fe412-4e5d-4ca8-b78e-db5fbce8a141")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 50.8 58.42 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "31a1bb9a-33da-4ef9-a833-dbd8efb70486")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 76.2 52.07 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "080af67d-d9e9-45d3-acfd-f6d4b78eed51")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 144.78 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "0ff75518-7e8a-4e07-8f97-32be07fdd3f1")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 149.86 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9d46d962-a477-4540-88b0-bb18c7a0a59b")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 163.83 63.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "efe088f2-84bf-431e-9af1-0b89fcfc5ce0")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 163.83 68.58 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "4bb88fdb-78e1-4335-b8fd-cf82d26dfd4c")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 163.83 71.12 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e9016534-6268-404d-b712-46a243480cac")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 163.83 73.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "18ed68a2-88ca-4bda-870e-6de0d358f719")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 163.83 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5eb4a9b3-9bf5-47a1-85c3-99af68d00311")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 176.53 44.45 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9c3507ee-d44f-4e00-afc9-a1c2d1f107e3")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 184.15 44.45 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3f772874-037e-4389-9943-cf0b3b05e22e")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 191.77 44.45 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ac2c2e4c-2d52-46b3-b82d-30f182e4654b")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 60.96 138.43 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ea65ea2a-5036-4a20-8b28-256af76b63de")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 73.66 138.43 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f5b45417-f7e7-414c-b2a2-e71a524a5a67")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 109.22 134.62 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e62d36de-0331-44e1-b29e-352f76e47e28")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 93.98 140.97 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d409c3c3-7947-4d10-aa62-2c1ecc1391d7")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 175.26 142.24 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "86a33eec-c169-40a1-b6c8-7f85e6a60488")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 162.56 151.13 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "554bcec1-b0fb-44bd-a45c-50ddff5df667")
+	)
+	(global_label "+3V3"
+		(shape passive)
+		(at 60.96 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2d1bbe49-851d-45ba-a7fd-c69de64e0fe8")
+	)
+	(global_label "+3V3"
+		(shape passive)
+		(at 76.2 44.45 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "796f0ad9-17c2-4de6-9b0a-02c44a869e49")
+	)
+	(global_label "+3V3"
+		(shape passive)
+		(at 144.78 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "06026e56-52ed-4a76-89ae-60650ee046ca")
+	)
+	(global_label "+3V3"
+		(shape passive)
+		(at 149.86 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f94f487b-fa0a-41f0-9720-6c519371d8a8")
+	)
+	(global_label "+3V3"
+		(shape passive)
+		(at 176.53 36.83 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "91386806-c83c-4925-abff-b6a9e7cbe958")
+	)
+	(global_label "+3V3"
+		(shape passive)
+		(at 184.15 36.83 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e0dc8df1-3ce3-46ff-9495-73e824fef328")
+	)
+	(global_label "+3V3"
+		(shape passive)
+		(at 175.26 114.3 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7f131c82-52c9-493c-b410-cb0b125610fc")
+	)
+	(global_label "+3V3"
+		(shape passive)
+		(at 165.1 120.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c69cb203-88e6-4909-bc75-feadafe019e1")
+	)
 	(symbol
 		(lib_id "Sensor_Audio:ICS-43434")
 		(at 60.96 60.96 0)
@@ -2881,15 +2907,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
-					(reference "MK1")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C5656610"
 			(at 60.96 60.96 0)
 			(hide yes)
@@ -2898,7 +2915,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
+					(reference "MK1")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 76.2 48.26 0)
@@ -2952,15 +2978,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
-					(reference "C15")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C1525"
 			(at 76.2 48.26 0)
 			(hide yes)
@@ -2969,7 +2986,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
+					(reference "C15")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "machine-copilot:ICM-42688-P")
 		(at 147.32 66.04 0)
@@ -3021,15 +3047,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
-					(reference "U6")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C1850418"
 			(at 147.32 66.04 0)
 			(hide yes)
@@ -3038,7 +3055,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
+					(reference "U6")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 176.53 40.64 0)
@@ -3092,15 +3118,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
-					(reference "C16")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C1525"
 			(at 176.53 40.64 0)
 			(hide yes)
@@ -3109,7 +3126,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
+					(reference "C16")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 184.15 40.64 0)
@@ -3163,15 +3189,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
-					(reference "C17")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C12530"
 			(at 184.15 40.64 0)
 			(hide yes)
@@ -3180,7 +3197,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
+					(reference "C17")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 191.77 40.64 0)
@@ -3234,15 +3260,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
-					(reference "C18")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C15195"
 			(at 191.77 40.64 0)
 			(hide yes)
@@ -3251,7 +3268,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
+					(reference "C18")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:Thermistor_NTC")
 		(at 60.96 134.62 0)
@@ -3303,15 +3329,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
-					(reference "RT1")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C51597"
 			(at 60.96 134.62 0)
 			(hide yes)
@@ -3320,7 +3337,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
+					(reference "RT1")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 60.96 116.84 0)
@@ -3372,15 +3398,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
-					(reference "R14")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C25744"
 			(at 60.96 116.84 0)
 			(hide yes)
@@ -3389,7 +3406,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
+					(reference "R14")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 73.66 134.62 0)
@@ -3443,15 +3469,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
-					(reference "C19")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C1525"
 			(at 73.66 134.62 0)
 			(hide yes)
@@ -3460,7 +3477,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
+					(reference "C19")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
 		(at 114.3 132.08 0)
@@ -3512,15 +3538,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
-					(reference "J3")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C131337"
 			(at 114.3 132.08 0)
 			(hide yes)
@@ -3529,7 +3546,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
+					(reference "J3")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 101.6 116.84 0)
@@ -3581,15 +3607,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
-					(reference "R15")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C25744"
 			(at 101.6 116.84 0)
 			(hide yes)
@@ -3598,7 +3615,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
+					(reference "R15")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 93.98 137.16 0)
@@ -3652,15 +3678,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
-					(reference "C20")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C1525"
 			(at 93.98 137.16 0)
 			(hide yes)
@@ -3669,7 +3686,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
+					(reference "C20")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:Buzzer")
 		(at 177.8 116.84 0)
@@ -3723,15 +3749,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
-					(reference "BZ1")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C22359707"
 			(at 177.8 116.84 0)
 			(hide yes)
@@ -3740,7 +3757,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
+					(reference "BZ1")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:D")
 		(at 165.1 116.84 90)
@@ -3792,15 +3818,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
-					(reference "D8")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C81598"
 			(at 165.1 116.84 0)
 			(hide yes)
@@ -3809,7 +3826,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
+					(reference "D8")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Transistor_BJT:MMBT3904")
 		(at 172.72 137.16 0)
@@ -3863,15 +3889,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
-					(reference "Q2")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C20526"
 			(at 172.72 137.16 0)
 			(hide yes)
@@ -3880,7 +3897,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
+					(reference "Q2")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 156.21 137.16 90)
@@ -3932,15 +3958,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
-					(reference "R16")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C11702"
 			(at 156.21 137.16 0)
 			(hide yes)
@@ -3949,7 +3966,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
+					(reference "R16")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 162.56 147.32 0)
@@ -4001,15 +4027,6 @@
 				)
 			)
 		)
-		(instances
-			(project "machine-copilot"
-				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
-					(reference "R17")
-					(unit 1)
-				)
-			)
-		)
-	
 		(property "LCSC" "C25744"
 			(at 162.56 147.32 0)
 			(hide yes)
@@ -4018,7 +4035,16 @@
 					(size 1.27 1.27)
 				)
 			)
-		))
+		)
+		(instances
+			(project "machine-copilot"
+				(path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7/2e5a5de2-93a5-4504-8095-922e418a6dc2"
+					(reference "R17")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "power:GND")
 		(at 162.56 151.13 0)

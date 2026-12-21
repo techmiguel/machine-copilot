@@ -14,7 +14,7 @@ PCB v1 of the module (MC-H1). **Design only: not fabricated, not assembled, noth
 
 The prototype stays as it is: ESP32-S3 DevKitC-1, INMP441 microphone, MPU6050 IMU, two NTC channels, LED, buzzer and an INA219 for power measurements.
 
-State on 21/12/2026, KiCad 10.0.5: ERC 0 violations; DRC 0 errors, 0 unconnected, 83 warnings, all of them silkscreen (reference designators over other silkscreen, pads or the board edge: cosmetic); fab gate PASS. KiCad 10.0.9, used in CI, adds 4 ERC warnings about local labels that share their name with a power symbol. Eight findings are waived, each with its reason, in [waivers.yaml](machine-copilot/verification/pcb/waivers.yaml). The gate does not replace a review by a person: the four human sign-offs are open.
+State on 21/12/2026, KiCad 10.0.5: ERC 0 violations; DRC 0 errors, 0 unconnected, 83 warnings, all of them silkscreen (reference designators over other silkscreen, pads or the board edge: cosmetic); fab gate PASS. Four findings are waived, each with its reason, in [waivers.yaml](machine-copilot/verification/pcb/waivers.yaml). The gate does not replace a review by a person: the four human sign-offs are open.
 
 ## Blocks
 
