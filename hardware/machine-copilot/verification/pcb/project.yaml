@@ -1,0 +1,2 @@
+name: "machine-copilot (MC-H1)"
+status: dev            # dev | release   (set by `kicadverify release`)

@@ -1,0 +1,44 @@
+# Project requirements. Inherits kicad-verify's base requirements (`kicadverify requirements`).
+params:
+  fab:
+    profile: jlcpcb-1-2-layer-standard
+  # Design budget, not measured: ESP32-S3 Wi-Fi peak on +3V3; charger 213 mA (PROG 4.7 k) plus the
+  # system on the 5 V side; the buck delivers the same 5 V load from 6-28 V.
+  net_currents: {"VBUS": 1.0, "/Power/V5": 0.9, "/Power/VBUCK": 0.9, "/Power/BUCK_SW": 0.9, "/Power/VSYS": 0.6, "+BATT": 0.6, "+3V3": 0.5, "/Power/VIN_RAW": 0.8, "/Power/VIN_P": 0.8}
+  net_voltages: {"VBUS": 5, "/Power/V5": 5, "/Power/VBUCK": 5, "/Power/VSYS": 5, "+BATT": 4.2, "+3V3": 3.3, "/Power/VIN_RAW": 28, "/Power/VIN_P": 28, "/Sensors/BZ_N": 0}   # BZ_N: Q2 on
+  mounting_holes: {drill_mm: 2.7, tol_mm: 0.1, expected: [[130, 127], [103.6, 103.6], [156.4, 103.6]]}
+requirements:
+  - id: PRJ-PWR-001
+    text: "The module is supplied from +3V3"
+    source: {kind: datasheet, ref: "ESP32-S3-WROOM-1 datasheet, Pin Definitions, pin 2 3V3"}
+    check: {type: pin_net, ref: U5, pin: 2, net: "+3V3"}
+  - id: PRJ-PWR-002
+    text: "The 3.3 V regulator runs from VSYS (5 V through D3, or the cell through Q1)"
+    source: {kind: customer, ref: "hardware/README.md, Power path"}
+    check: {type: pin_net, ref: U4, pin: 1, net: "/Power/VSYS"}
+  - id: PRJ-CHG-001
+    text: "The charger output goes to the battery net"
+    source: {kind: datasheet, ref: "MCP73831 datasheet, SOT-23-5 pin 3 VBAT"}
+    check: {type: pin_net, ref: U3, pin: 3, net: "+BATT"}
+  - id: PRJ-BAT-001
+    text: "Battery connector pin 1 is the cell positive"
+    source: {kind: customer, ref: "hardware/README.md, Connectors"}
+    check: {type: pin_net, ref: J2, pin: 1, net: "+BATT"}
+  - id: PRJ-WAKE-001
+    text: "The IMU interrupt reaches IO7 (module pin 7), an RTC GPIO, for wake-on-motion from deep sleep"
+    source: {kind: datasheet, ref: "ESP32-S3 datasheet, RTC GPIOs are GPIO0-GPIO21"}
+    check: {type: pin_net, ref: U5, pin: 7, net: "IMU_INT1"}
+  - id: PRJ-ADC-001
+    text: "The battery divider goes to IO10 (module pin 18), an ADC1 input usable with Wi-Fi on"
+    source: {kind: datasheet, ref: "ESP32-S3 datasheet, ADC1 channels are GPIO1-GPIO10"}
+    check: {type: pin_net, ref: U5, pin: 18, net: "/MCU/VBAT_SENSE"}
+  - id: PRJ-SIZE-001
+    text: "Board is 60 x 46 mm"
+    source: {kind: customer, ref: "hardware/README.md, Mechanical"}
+    check: {type: board_size, width_mm: 60, height_mm: 46}
+  - id: PRJ-LAYERS-001
+    text: "Two copper layers"
+    source: {kind: customer, ref: "MC-H1: JLCPCB 2-layer PCBA"}
+    check: {type: layer_count, layers: 2}
+disable:
+  - {id: ISO-SEP-001, reason: "No hazardous voltage: USB 5 V, one Li-ion cell and a 6-28 V DC input", by: "MC-H1 layout, pending review", date: "2026-12-21"}

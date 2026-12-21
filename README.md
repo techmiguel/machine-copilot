@@ -22,6 +22,9 @@ See [docs/architecture.md](docs/architecture.md) for the design baseline,
 [docs/bench-guide.md](docs/bench-guide.md) for flashing, first setup and the
 learning procedure.
 
+The v1 board is in [hardware/](hardware/README.md): design only, not
+fabricated.
+
 ## Building locally
 
 Prerequisites: PlatformIO Core 6.2 and Python 3.10 or newer.

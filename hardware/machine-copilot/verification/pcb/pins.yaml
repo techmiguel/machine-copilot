@@ -1,0 +1,24 @@
+# Critical pins copied from the datasheets (not from the schematic).
+# ESP32-S3-WROOM-1 "Pin Definitions": 1 GND, 2 3V3, 3 EN, 4 IO4, 5 IO5, 6 IO6, 7 IO7, 8 IO15, 12 IO8,
+# 13 IO19 (USB D-), 14 IO20 (USB D+), 17 IO9, 18 IO10, 19 IO11, 20 IO12, 21 IO13, 22 IO14, 27 IO0,
+# 38 IO2, 39 IO1, 40 GND, 41 EPAD GND.
+U5: {1: GND, 2: "+3V3", 3: "/MCU/EN", 4: MIC_SCK, 5: MIC_WS, 6: MIC_SD, 7: IMU_INT1, 8: NTC_EN, 12: IMU_SDI, 13: "/MCU/USB_DN", 14: "/MCU/USB_DP", 17: IMU_SCLK, 18: "/MCU/VBAT_SENSE", 19: BUZZER, 20: "/MCU/LED", 21: IMU_SDO, 22: IMU_CS, 27: "/MCU/BOOT", 38: NTC_AMBIENT, 39: NTC_MACHINE, 40: GND, 41: GND}
+# MCP73831 (SOT-23-5): 1 STAT, 2 VSS, 3 VBAT, 4 VDD, 5 PROG.
+U3: {1: "/Power/CHG_STAT", 2: GND, 3: "+BATT", 4: "/Power/V5", 5: "/Power/CHG_PROG"}
+# RT9080-33GJ5 (TSOT-23-5): 1 VIN, 2 GND, 3 EN, 4 NC, 5 VOUT.
+U4: {1: "/Power/VSYS", 2: GND, 3: "/Power/VSYS", 5: "+3V3"}
+# LMR51430 (DDC, SOT-23-6; TI SLUSEF4A table 6-1): 1 GND, 2 SW, 3 VIN, 4 FB, 5 EN, 6 CB.
+U2: {1: GND, 2: "/Power/BUCK_SW", 3: "/Power/VIN_P", 4: "/Power/BUCK_FB", 5: "/Power/BUCK_EN", 6: "/Power/BUCK_CB"}
+# ICM-42688-P (LGA-14): 1 SDO, 4 INT1, 5 VDDIO, 6 GND, 8 VDD, 9 INT2/FSYNC (GND when unused), 12 CS, 13 SCLK, 14 SDI.
+U6: {1: IMU_SDO, 4: IMU_INT1, 5: "+3V3", 6: GND, 8: "+3V3", 9: GND, 12: IMU_CS, 13: IMU_SCLK, 14: IMU_SDI}
+# ICS-43434: 1 WS, 2 LR (GND = left), 3 GND, 4 SCK, 5 VDD, 6 SD.
+MK1: {1: MIC_WS, 2: GND, 3: GND, 4: MIC_SCK, 5: "+3V3", 6: MIC_SD}
+# AO3401A (SOT-23): 1 G, 2 S, 3 D.   MMBT3904 (SOT-23): 1 B, 2 E, 3 C.
+Q1: {1: "/Power/V5", 2: "/Power/VSYS", 3: "+BATT"}
+Q2: {1: "/Sensors/BZ_BASE", 2: GND, 3: "/Sensors/BZ_N"}
+# USB-C HRO TYPE-C-31-M-12: A4/A9/B4/B9 VBUS, A1/A12/B1/B12 GND, A5 CC1, B5 CC2, A6/B6 D+, A7/B7 D-.
+J1: {A4: VBUS, A9: VBUS, B4: VBUS, B9: VBUS, A1: GND, A12: GND, B1: GND, B12: GND, A5: "/MCU/CC1", B5: "/MCU/CC2", A6: "/MCU/USB_DP", B6: "/MCU/USB_DP", A7: "/MCU/USB_DN", B7: "/MCU/USB_DN"}
+# JST-PH: pin 1 +, pin 2 -. Cell lead polarity is not standard: check every pack.
+J2: {1: "+BATT", 2: GND}
+J3: {1: NTC_MACHINE, 2: GND}
+J4: {1: "/Power/VIN_RAW", 2: GND}

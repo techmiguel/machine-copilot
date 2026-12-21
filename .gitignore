@@ -25,3 +25,10 @@ __pycache__/
 # OS
 .DS_Store
 Thumbs.db
+
+# KiCad
+*.kicad_prl
+*.lck
+.history/
+*-backups/
+fp-info-cache

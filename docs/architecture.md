@@ -127,8 +127,9 @@ a design estimate; measured values replace it in MC-T3.
   then, "before your ears catch it" is not used as a claim.
 - One signature per fan speed in v1. A speed change is therefore a change of
   operating point, not a fault; this is a documented limitation.
-- The PCB (MC-H1) replaces the prototype microphone and IMU with the parts
-  selected there. The prototype keeps the INMP441 and MPU6050.
+- The PCB (MC-H1) uses an ICS-43434 microphone and an ICM-42688-P IMU over SPI;
+  see [hardware/README.md](../hardware/README.md). The prototype keeps the
+  INMP441 and MPU6050. The ICM-42688-P driver is not written yet.
 
 ## Task map
 

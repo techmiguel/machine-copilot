@@ -1,0 +1,102 @@
+(kicad_sch
+	(version 20250610)
+	(generator "konnect")
+	(generator_version "10.0")
+	(uuid "cb3e20f3-386f-4961-8c06-ee930f4a11e7")
+	(paper "A4")
+	(lib_symbols
+	)
+  (sheet
+    (at 30 40)
+    (size 50 30)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0.0))
+    (uuid "3352adf3-8c29-4bc4-8904-d434f4f3b059")
+    (property "Sheetname" "Power"
+      (at 30 39.365 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheetfile" "power.kicad_sch"
+      (at 30 70.635 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects (font (size 1.27 1.27)) (justify left top))
+    )
+    (instances
+      (project "machine-copilot"
+        (path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7" (page "2"))
+      )
+    )
+  )
+  (sheet
+    (at 100 40)
+    (size 50 30)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0.0))
+    (uuid "95186f67-d9b3-4ff6-9492-5ddcf867c69e")
+    (property "Sheetname" "MCU"
+      (at 100 39.365 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheetfile" "mcu.kicad_sch"
+      (at 100 70.635 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects (font (size 1.27 1.27)) (justify left top))
+    )
+    (instances
+      (project "machine-copilot"
+        (path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7" (page "3"))
+      )
+    )
+  )
+  (sheet
+    (at 170 40)
+    (size 50 30)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 0 0 0 0.0))
+    (uuid "2e5a5de2-93a5-4504-8095-922e418a6dc2")
+    (property "Sheetname" "Sensors"
+      (at 170 39.365 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects (font (size 1.27 1.27)) (justify left bottom))
+    )
+    (property "Sheetfile" "sensors.kicad_sch"
+      (at 170 70.635 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects (font (size 1.27 1.27)) (justify left top))
+    )
+    (instances
+      (project "machine-copilot"
+        (path "/cb3e20f3-386f-4961-8c06-ee930f4a11e7" (page "4"))
+      )
+    )
+  )
+  (sheet_instances
+    (path "/"
+      (page "1")
+    )
+  )
+  (embedded_fonts no)
+)
