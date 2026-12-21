@@ -21,6 +21,10 @@ class Mpu6050 {
     bool reset_fifo();
     std::size_t read_fifo(std::int16_t* samples, std::size_t max_samples);
     bool faulted() const noexcept;
+    // Before deep sleep: accelerometer-only low-power cycle at 5 Hz with the
+    // motion interrupt latched high on INT (MOT_THR in ~2 mg steps; not
+    // calibrated yet). initialize() undoes it after the wake-up.
+    bool enable_motion_wake(std::uint8_t threshold);
     void shutdown();
 
     static constexpr std::uint16_t kLsbPerG = 8192;

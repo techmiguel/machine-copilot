@@ -8,6 +8,7 @@
 #include "app/sensing.hpp"
 #include "app/shared.hpp"
 #include "drivers/imu.hpp"
+#include "esp_attr.h"
 #include "esp_log.h"
 #include "esp_timer.h"
 #include "freertos/task.h"
@@ -25,6 +26,18 @@ constexpr std::uint32_t kDecisionsPerHistoryRecord = 60;
 
 std::atomic<std::uint32_t> g_mains_mhz{50000};
 std::atomic<std::uint32_t> g_fixed_rotation_mhz{0};
+std::atomic<bool> g_cycle_mode{false};
+std::atomic<bool> g_flush_history{false};
+bool g_log_boot = true;
+
+// Kept in RTC memory across deep sleep, so the alarm counters of cycle mode
+// add up over several short wake windows.
+constexpr std::uint32_t kRtcMagic = 0x4D434831;  // "MCH1"
+struct RtcDecision {
+    std::uint32_t magic;
+    HysteresisState hysteresis;
+};
+RTC_DATA_ATTR RtcDecision g_rtc;
 
 QueueHandle_t g_audio_queue = nullptr;
 
@@ -147,7 +160,13 @@ void monitor_step(Runtime& runtime, const FeatureVector& features, double now_s)
         runtime.score = ScoreResult{};
         return;
     }
-    runtime.score = runtime.scorer.score(signature, features);
+    FeatureVector scored = features;
+    if (g_cycle_mode.load()) {
+        // A 10 s window cannot measure the 60 s ΔT slope; neutral, not scored.
+        constexpr std::size_t kSlope = kTemperatureDeltaFeature + 1U;
+        scored[kSlope] = signature.features[kSlope].mean;
+    }
+    runtime.score = runtime.scorer.score(signature, scored);
     status.distance = runtime.score.distance;
     const bool was_alarm = runtime.hysteresis.alarm();
     const bool alarm = runtime.hysteresis.update(status.distance);
@@ -156,6 +175,8 @@ void monitor_step(Runtime& runtime, const FeatureVector& features, double now_s)
     status.top_feature = top_feature(runtime.score);
     status.top_z = status.top_feature == kNoFeature ? 0.0 : runtime.score.z[status.top_feature];
     status.hint = hint_for(runtime.score);
+    g_rtc.magic = kRtcMagic;
+    g_rtc.hysteresis = runtime.hysteresis.state();
     if (alarm != was_alarm) {
         log_event(alarm ? EventType::AlarmRaised : EventType::AlarmCleared, runtime);
     }
@@ -164,7 +185,9 @@ void monitor_step(Runtime& runtime, const FeatureVector& features, double now_s)
 void record_history(Runtime& runtime, const FeatureVector& features) {
     runtime.minute_peak_ewma = std::max(runtime.minute_peak_ewma, runtime.status.ewma);
     runtime.minute_alarm = runtime.minute_alarm || runtime.status.alarm;
-    if (++runtime.minute_count < kDecisionsPerHistoryRecord) {
+    ++runtime.minute_count;
+    const bool flush = g_flush_history.exchange(false);
+    if (runtime.minute_count < kDecisionsPerHistoryRecord && !flush) {
         return;
     }
     HistoryEntry entry;
@@ -188,7 +211,14 @@ void decision_task(void*) {
     runtime->model_ready = model_load(runtime->model);
     ESP_LOGI(kTag, "model %s", runtime->model_ready ? "loaded" : "not learned yet");
     runtime->configure();
-    log_event(EventType::Boot, *runtime);
+    if (g_log_boot) {
+        g_rtc.magic = 0;  // a power-on starts the alarm counters afresh
+        log_event(EventType::Boot, *runtime);
+    } else if (g_rtc.magic == kRtcMagic && runtime->model_ready) {
+        runtime->hysteresis.restore(g_rtc.hysteresis);
+        runtime->status.alarm = runtime->hysteresis.alarm();
+        runtime->status.ewma = runtime->hysteresis.ewma();
+    }
 
     for (;;) {
         AudioPacket packet;
@@ -229,6 +259,7 @@ void decision_task(void*) {
         status.sensors_ok = vibration_ok && temperature_ok;
         status.machine_c = runtime->window.machine_c.back();
         status.ambient_c = runtime->window.ambient_c.back();
+        status.battery_v = runtime->window.battery_v;
         status.rotation_hz = rotation_hz;
         status.model_ready = runtime->model_ready;
         status.threshold_on = runtime->model.threshold_on;
@@ -254,12 +285,18 @@ void decision_update_config(const Config& config) {
     g_mains_mhz.store(static_cast<std::uint32_t>(config.mains_hz * 1000.0 + 0.5));
     g_fixed_rotation_mhz.store(
         static_cast<std::uint32_t>(config.fixed_rotation_hz * 1000.0 + 0.5));
+    g_cycle_mode.store(config.power_cycle);
 }
 
-bool start_decision(const Config& config) {
+void decision_flush_history() {
+    g_flush_history.store(true);
+}
+
+bool start_decision(const Config& config, bool log_boot) {
+    g_log_boot = log_boot;
     decision_update_config(config);
     g_audio_queue = xQueueCreate(1, sizeof(AudioPacket));
-    if (g_audio_queue == nullptr || !start_sensing(g_audio_queue)) {
+    if (g_audio_queue == nullptr || !start_sensing(g_audio_queue, config.battery_adc)) {
         return false;
     }
     // The vibration FFT runs here, with its 8 KB float buffer on this stack.

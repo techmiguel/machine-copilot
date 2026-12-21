@@ -24,6 +24,12 @@ struct Config {
     std::string mqtt_uri;  // mqtt://host:1883 or mqtts://host:8883
     std::string mqtt_user;
     std::string mqtt_password;
+    // Energy (MC-C7).
+    bool power_cycle = false;          // false = continuous
+    std::uint32_t cycle_s = 300;       // wake period in cycle mode
+    std::uint32_t measure_s = 10;      // decisions per wake
+    bool battery_adc = false;          // divider fitted on GPIO10
+    std::uint8_t motion_threshold = 20;
 
     bool admin_set() const { return !admin_hash.empty(); }
 };

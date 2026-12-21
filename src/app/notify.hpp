@@ -15,5 +15,8 @@ bool start_notify(const Config& config);
 void notify_update_config(const Config& config);
 void notify_request_test();
 std::string notify_summary();  // JSON for /api/now
+// True when a configured channel still has an alert event to send. Works
+// before start_notify(), so cycle mode only turns Wi-Fi on when needed.
+bool notify_has_pending(const Config& config);
 
 }  // namespace mc::app

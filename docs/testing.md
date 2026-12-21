@@ -16,7 +16,8 @@ exactly the batch features, the rotation estimate against a blade-pass tone and
 a mains line, the failure hints, the history and event record codecs, the flash
 record log (wrap-around, remount, a torn write after a power cut) and a full
 guided learning run on a synthetic machine (off baseline, rotation, three
-starts, `T_start`, validation thresholds).
+starts, `T_start`, validation thresholds). MC-C6 adds the alert text and JSON,
+and MC-C7 the hysteresis state kept across deep sleep.
 
 On Windows, PlatformIO uses the host MinGW toolchain. If MinGW is installed
 under a path containing spaces, the link step can fail while locating

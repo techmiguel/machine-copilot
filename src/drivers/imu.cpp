@@ -208,6 +208,31 @@ std::size_t Mpu6050::read_fifo(std::int16_t* samples,
     return sample_count;
 }
 
+bool Mpu6050::enable_motion_wake(std::uint8_t threshold) {
+    struct RegisterValue {
+        std::uint8_t reg;
+        std::uint8_t value;
+    };
+    const RegisterValue sequence[] = {
+        {kRegUserCtrl, 0x00},          // FIFO off
+        {kRegFifoEnable, 0x00},
+        {kRegAccelConfig, 0x09},       // +/-4 g, high-pass 5 Hz for motion
+        {0x1F, threshold},             // MOT_THR
+        {0x20, 0x01},                  // MOT_DUR: 1 ms
+        {0x37, 0x20},                  // INT_PIN_CFG: active high, latched
+        {0x38, 0x40},                  // INT_ENABLE: motion only
+        {0x6C, 0x47},                  // PWR_MGMT_2: 5 Hz wake, gyros off
+        {kRegPowerMgmt1, 0x28},        // cycle mode, temperature sensor off
+    };
+    for (const auto& entry : sequence) {
+        if (!write_register(entry.reg, entry.value)) {
+            return false;
+        }
+    }
+    std::uint8_t status = 0;
+    return read_registers(kRegIntStatus, &status, 1);  // clears a stale latch
+}
+
 bool Mpu6050::faulted() const noexcept {
     return faulted_;
 }

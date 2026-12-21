@@ -26,9 +26,14 @@ struct SensorWindow {
     bool temperature_ready = false;
     bool imu_ok = false;
     bool ntc_ok = false;
+    float battery_v = 0.0F;  // 0 when not measured
 };
 
-bool start_sensing(QueueHandle_t audio_queue);
+// battery_adc: the divider on GPIO10 is fitted; read it once per second.
+bool start_sensing(QueueHandle_t audio_queue, bool battery_adc);
+// Puts the MPU6050 in its motion-wake mode (or just stops reading it) before
+// deep sleep. Returns false if the IMU did not answer.
+bool sensing_prepare_sleep(bool motion_wake, std::uint8_t threshold);
 void copy_sensor_window(SensorWindow& window);
 
 }  // namespace mc::app

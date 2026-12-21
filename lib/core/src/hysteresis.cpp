@@ -50,6 +50,24 @@ void Hysteresis::reset() noexcept {
     initialized_ = false;
 }
 
+HysteresisState Hysteresis::state() const noexcept {
+    HysteresisState state;
+    state.ewma = ewma_;
+    state.above_count = above_count_;
+    state.below_count = below_count_;
+    state.alarm = alarm_;
+    state.initialized = initialized_;
+    return state;
+}
+
+void Hysteresis::restore(const HysteresisState& state) noexcept {
+    ewma_ = state.ewma;
+    above_count_ = state.above_count;
+    below_count_ = state.below_count;
+    alarm_ = state.alarm;
+    initialized_ = state.initialized;
+}
+
 double Hysteresis::ewma() const noexcept {
     return ewma_;
 }

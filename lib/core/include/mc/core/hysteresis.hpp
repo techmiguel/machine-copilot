@@ -12,6 +12,15 @@ struct HysteresisConfig {
     std::uint32_t clear_count = 30;
 };
 
+// Everything update() remembers, so it can be kept across deep sleep.
+struct HysteresisState {
+    double ewma = 0.0;
+    std::uint32_t above_count = 0;
+    std::uint32_t below_count = 0;
+    bool alarm = false;
+    bool initialized = false;
+};
+
 // EWMA and counter hysteresis. update() is implemented in MC-C4; the
 // defaults mirror the v1 design values.
 class Hysteresis {
@@ -22,6 +31,9 @@ class Hysteresis {
     // uses the configured threshold and consecutive-decision counts.
     bool update(double distance);
     void reset() noexcept;
+
+    HysteresisState state() const noexcept;
+    void restore(const HysteresisState& state) noexcept;
 
     double ewma() const noexcept;
     bool alarm() const noexcept;

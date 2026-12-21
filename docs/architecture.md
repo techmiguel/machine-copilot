@@ -2,8 +2,8 @@
 
 Status: v1 design baseline. The `s3` firmware runs the whole local chain
 (sensors, features, learning, decision, LED/buzzer, logs, web panel) since
-MC-C5, and Telegram/MQTT alerts since MC-C6; it has not been run on the
-prototype yet. The battery modes (MC-C7) follow.
+MC-C5, Telegram/MQTT alerts since MC-C6 and the battery cycle mode since
+MC-C7; it has not been run on the prototype yet.
 
 ## Summary
 
@@ -115,10 +115,11 @@ event log with a per-channel cursor; see [alerts.md](alerts.md).
 
 ## Energy modes
 
-The continuous mode runs on USB or a machine supply. Battery mode plans for a
-deep sleep plus a short measurement window, with wake-on-motion from the IMU
-interrupt. The estimated consumption table in the project guide is a design
-estimate; measured values replace it in MC-T3.
+The continuous mode runs on USB or a machine supply. The cycle mode wakes by
+timer or by IMU motion, decides over a short window with Wi-Fi off, turns Wi-Fi
+on only for pending alerts or an hourly sync, and goes back to deep sleep; see
+[power.md](power.md). The estimated consumption table in the project guide is
+a design estimate; measured values replace it in MC-T3.
 
 ## Open design points
 

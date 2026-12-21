@@ -14,6 +14,7 @@
 #include "app/decision.hpp"
 #include "app/net.hpp"
 #include "app/notify.hpp"
+#include "app/power.hpp"
 #include "app/shared.hpp"
 #include "esp_http_server.h"
 #include "esp_log.h"
@@ -247,6 +248,7 @@ esp_err_t handle_now(httpd_req_t* request) {
     body += ",\"rotation_hz\":" + num(status.rotation_hz);
     body += ",\"machine_c\":" + num(status.machine_c);
     body += ",\"ambient_c\":" + num(status.ambient_c);
+    body += ",\"battery_v\":" + (status.battery_v > 0.0F ? num(status.battery_v) : std::string("null"));
     body += ",\"learn\":{\"phase\":\"" + std::string(to_string(status.learn.phase)) + "\"";
     body += ",\"phase_s\":" + num(status.learn.phase_seconds);
     body += ",\"starts\":" + std::to_string(status.learn.starts);
@@ -414,7 +416,12 @@ std::string config_json(const Config& config) {
            ",\"telegram_chat\":" + quoted(config.telegram_chat) +
            ",\"telegram_token_set\":" + boolean(!config.telegram_token.empty()) +
            ",\"mqtt_uri\":" + quoted(config.mqtt_uri) +
-           ",\"mqtt_user\":" + quoted(config.mqtt_user) + "}";
+           ",\"mqtt_user\":" + quoted(config.mqtt_user) +
+           ",\"power_cycle\":" + boolean(config.power_cycle) +
+           ",\"cycle_s\":" + std::to_string(config.cycle_s) +
+           ",\"measure_s\":" + std::to_string(config.measure_s) +
+           ",\"battery_adc\":" + boolean(config.battery_adc) +
+           ",\"motion_threshold\":" + std::to_string(config.motion_threshold) + "}";
 }
 
 esp_err_t handle_notify_test(httpd_req_t* request) {
@@ -436,6 +443,7 @@ esp_err_t handle_config_post(httpd_req_t* request) {
     if (!read_form(request, body)) {
         return send_error(request, "400 Bad Request", "body");
     }
+    bool restart = false;
     if (form_value(body, "mains_hz", value)) {
         const double mains = std::atof(value.c_str());
         if (mains != 50.0 && mains != 60.0) {
@@ -454,7 +462,6 @@ esp_err_t handle_config_post(httpd_req_t* request) {
     if (form_value(body, "buzzer", value)) {
         config.buzzer = value == "1" || value == "true" || value == "on";
     }
-    bool restart = false;
     if (form_value(body, "ssid", value) && value != config.wifi_ssid) {
         config.wifi_ssid = value;
         restart = true;
@@ -490,6 +497,35 @@ esp_err_t handle_config_post(httpd_req_t* request) {
     if (form_value(body, "mqtt_pw", value) && !value.empty()) {
         config.mqtt_password = value == "-" ? std::string() : value.substr(0, 64);
     }
+    if (form_value(body, "power_cycle", value)) {
+        config.power_cycle = value == "1";
+    }
+    if (form_value(body, "cycle_s", value)) {
+        const long seconds = std::atol(value.c_str());
+        if (seconds < 60 || seconds > 3600) {
+            return send_error(request, "400 Bad Request", "cycle_s_60_to_3600");
+        }
+        config.cycle_s = static_cast<std::uint32_t>(seconds);
+    }
+    if (form_value(body, "measure_s", value)) {
+        const long seconds = std::atol(value.c_str());
+        if (seconds < 5 || seconds > 60) {
+            return send_error(request, "400 Bad Request", "measure_s_5_to_60");
+        }
+        config.measure_s = static_cast<std::uint32_t>(seconds);
+    }
+    if (form_value(body, "motion_threshold", value)) {
+        const long threshold = std::atol(value.c_str());
+        if (threshold < 1 || threshold > 255) {
+            return send_error(request, "400 Bad Request", "motion_threshold_1_to_255");
+        }
+        config.motion_threshold = static_cast<std::uint8_t>(threshold);
+    }
+    if (form_value(body, "battery_adc", value)) {
+        const bool battery = value == "1";
+        restart = restart || battery != config.battery_adc;  // ADC set up at boot
+        config.battery_adc = battery;
+    }
     if (form_value(body, "admin", value) && !value.empty() &&
         !set_admin_password(config, value)) {
         return send_error(request, "400 Bad Request", "admin_password_8_to_64_chars");
@@ -501,6 +537,7 @@ esp_err_t handle_config_post(httpd_req_t* request) {
     set_buzzer_enabled(config.buzzer);
     decision_update_config(config);
     notify_update_config(config);
+    power_update_config(config);
     send_json(request, "{\"ok\":true,\"restart\":" + std::string(boolean(restart)) +
                            ",\"config\":" + config_json(config) + "}");
     if (restart) {
