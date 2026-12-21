@@ -1,0 +1,27 @@
+# Footprints used by MC-H1. Listed by the layout; pending review by the repository owner before
+# ordering (see hardware/README.md, Review guide). KiCad 10 library footprints are unmodified.
+Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A
+Buzzer_Beeper:MagneticBuzzer_CUI_CMT-8504-100-SMT
+Capacitor_SMD:C_0402_1005Metric
+Capacitor_SMD:C_0603_1608Metric
+Capacitor_SMD:C_0805_2012Metric
+Capacitor_SMD:C_1206_3216Metric
+Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical
+Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12
+Diode_SMD:D_SMA
+Diode_SMD:D_SMB
+Diode_SMD:D_SOD-123
+Inductor_SMD:L_Sunlord_SWPA4030S
+LED_SMD:LED_0603_1608Metric
+MountingHole:MountingHole_2.7mm
+Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y
+Package_TO_SOT_SMD:SOT-23
+Package_TO_SOT_SMD:SOT-23-5
+Package_TO_SOT_SMD:SOT-23-6
+Resistor_SMD:R_0402_1005Metric
+Resistor_SMD:R_0805_2012Metric
+TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02_P3.50mm_Horizontal
+# Local copy: Espressif module, thermal-via drill raised from 0.2 to 0.3 mm.
+machine-copilot:ESP32-S3-WROOM-1
+# Local footprint: the stock ground ring is one custom pad; here it is 16 overlapping oval pads.
+machine-copilot:ICS-43434_SegmentedRing

@@ -1,0 +1,12 @@
+# One entry per accepted finding or coverage gap (the key is printed next to it), with the reason,
+# the date, who accepted it and an optional expiry. Waived items stay in every report as deviations.
+# Written with the layout: the owner's review is still pending (see hardware/README.md).
+waivers:
+  - {check: PCB-PINMAP-001, key: b61900239c, date: "2026-12-21", by: "MC-H1 layout, pending review",
+     reason: "BZ1 pads 3 and 4 are the buzzer's mechanical anchor pads; the part has two electrical terminals (pads 1 and 2), so the symbol has no pin for them."}
+  - {check: PCB-WIDTH-001, key: 21f43d94bf, date: "2026-12-21", by: "MC-H1 layout, pending review",
+     reason: "The thin GND tracks are short fan-outs from pads to a via or to the GND pour. The return current flows in the planes, not in these tracks."}
+  - {check: PCB-DEC-001, key: bc309809ec, date: "2026-12-21", by: "MC-H1 layout, pending review",
+     reason: "C15 is the decoupling capacitor of MK1 pin 5 (microphone), about 2 mm from the pad. The check only looks for a nearby U-prefixed part."}
+  - {check: PCB-ZONE-001, key: 32afec99f9, date: "2026-12-21", by: "MC-H1 layout, pending review",
+     reason: "Numeric sliver of the zone fill between GND_TOP and GND_MIC, 2.4e-8 mm2, over the MK1 ground ring. Too small to exist as copper."}
