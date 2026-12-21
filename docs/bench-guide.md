@@ -83,6 +83,6 @@ or hold BOOT for 3-10 s. The panel shows the phase and what to do:
 ## Known limits of this firmware version
 
 - One signature per fan speed: a speed change looks like drift.
-- Telegram and MQTT alerts (MC-C6) and battery modes (MC-C7) are separate
-  tasks.
+- Telegram and MQTT alerts are set up from the panel; see
+  [alerts.md](alerts.md). Battery modes (MC-C7) are a separate task.
 - FFT time and CPU load per task are not measured yet (MC-C3b).

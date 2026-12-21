@@ -12,5 +12,7 @@ namespace mc::app {
 bool start_network(const Config& config);
 std::string network_summary();  // for /api/now: mode and IP
 bool network_connected();
+// Last two MAC bytes in hex, e.g. "3FA2": the device name suffix.
+std::string device_id();
 
 }  // namespace mc::app

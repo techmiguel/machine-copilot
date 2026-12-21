@@ -6,6 +6,7 @@
 #include "app/alert.hpp"
 #include "app/decision.hpp"
 #include "app/net.hpp"
+#include "app/notify.hpp"
 #include "app/shared.hpp"
 #include "app/storage.hpp"
 #include "app/web.hpp"
@@ -32,8 +33,8 @@ void run() {
     if (!start_alerts(config.buzzer)) {
         ESP_LOGE(kTag, "alert task failed to start");
     }
-    if (!start_network(config) || !start_web(config)) {
-        ESP_LOGE(kTag, "network or web server failed to start");
+    if (!start_network(config) || !start_web(config) || !start_notify(config)) {
+        ESP_LOGE(kTag, "network, web server or alerts failed to start");
     }
     ESP_LOGI(kTag, "running");
 #endif
