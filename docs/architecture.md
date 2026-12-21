@@ -2,8 +2,8 @@
 
 Status: v1 design baseline. The `s3` firmware runs the whole local chain
 (sensors, features, learning, decision, LED/buzzer, logs, web panel) since
-MC-C5; it has not been run on the prototype yet. Telegram/MQTT (MC-C6) and the
-battery modes (MC-C7) follow.
+MC-C5, and Telegram/MQTT alerts since MC-C6; it has not been run on the
+prototype yet. The battery modes (MC-C7) follow.
 
 ## Summary
 
@@ -110,7 +110,8 @@ The local LED and buzzer are driven without network access. Events are logged
 in flash first, so they can be delivered after a network outage. History is
 one 16-byte record per minute in a raw 1 MB flash log (about 45 days), not in
 LittleFS; [web-api.md](web-api.md) explains why. MQTT with Home Assistant
-discovery and Telegram delivery are added in MC-C6.
+discovery and Telegram delivery run in a separate `notify` task that reads the
+event log with a per-channel cursor; see [alerts.md](alerts.md).
 
 ## Energy modes
 

@@ -185,6 +185,11 @@ Config config_load() {
     if (nvs_get_u32(handle, "rot_mhz", &value) == ESP_OK) {
         config.fixed_rotation_hz = value / 1000.0;
     }
+    config.telegram_token = get_string(handle, "tg_token");
+    config.telegram_chat = get_string(handle, "tg_chat");
+    config.mqtt_uri = get_string(handle, "mqtt_uri");
+    config.mqtt_user = get_string(handle, "mqtt_user");
+    config.mqtt_password = get_string(handle, "mqtt_pw");
     std::uint8_t buzzer = 1;
     if (nvs_get_u8(handle, "buzzer", &buzzer) == ESP_OK) {
         config.buzzer = buzzer != 0;
@@ -212,7 +217,12 @@ bool config_save(const Config& config) {
                           static_cast<std::uint32_t>(config.mains_hz * 1000.0 + 0.5)) == ESP_OK &&
               nvs_set_u32(handle, "rot_mhz",
                           static_cast<std::uint32_t>(config.fixed_rotation_hz * 1000.0 + 0.5)) == ESP_OK &&
-              nvs_set_u8(handle, "buzzer", config.buzzer ? 1 : 0) == ESP_OK;
+              nvs_set_u8(handle, "buzzer", config.buzzer ? 1 : 0) == ESP_OK &&
+              nvs_set_str(handle, "tg_token", config.telegram_token.c_str()) == ESP_OK &&
+              nvs_set_str(handle, "tg_chat", config.telegram_chat.c_str()) == ESP_OK &&
+              nvs_set_str(handle, "mqtt_uri", config.mqtt_uri.c_str()) == ESP_OK &&
+              nvs_set_str(handle, "mqtt_user", config.mqtt_user.c_str()) == ESP_OK &&
+              nvs_set_str(handle, "mqtt_pw", config.mqtt_password.c_str()) == ESP_OK;
     ok = ok && nvs_commit(handle) == ESP_OK;
     nvs_close(handle);
     return ok;
@@ -323,6 +333,37 @@ std::size_t events_latest(std::size_t count, RecordLog::Visitor visit,
 
 std::size_t history_capacity() {
     return g_history.log == nullptr ? 0 : g_history.log->capacity();
+}
+
+std::uint32_t events_next_sequence() {
+    if (g_events.log == nullptr) {
+        return 0;
+    }
+    xSemaphoreTake(g_events.mutex, portMAX_DELAY);
+    const std::uint32_t next = g_events.log->next_sequence();
+    xSemaphoreGive(g_events.mutex);
+    return next;
+}
+
+bool delivery_cursor_load(const char* channel, std::uint32_t& sequence) {
+    nvs_handle_t handle = 0;
+    if (nvs_open("notify", NVS_READONLY, &handle) != ESP_OK) {
+        return false;
+    }
+    const bool ok = nvs_get_u32(handle, channel, &sequence) == ESP_OK;
+    nvs_close(handle);
+    return ok;
+}
+
+bool delivery_cursor_save(const char* channel, std::uint32_t sequence) {
+    nvs_handle_t handle = 0;
+    if (nvs_open("notify", NVS_READWRITE, &handle) != ESP_OK) {
+        return false;
+    }
+    const bool ok = nvs_set_u32(handle, channel, sequence) == ESP_OK &&
+                    nvs_commit(handle) == ESP_OK;
+    nvs_close(handle);
+    return ok;
 }
 
 }  // namespace mc::app

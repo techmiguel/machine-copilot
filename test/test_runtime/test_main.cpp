@@ -6,6 +6,7 @@
 #include <random>
 #include <vector>
 
+#include "mc/core/alert_text.hpp"
 #include "mc/core/features.hpp"
 #include "mc/core/hints.hpp"
 #include "mc/core/learner.hpp"
@@ -365,6 +366,36 @@ void test_learner_fixed_rotation_and_cancel(void) {
     TEST_ASSERT_EQUAL_STRING("idle", mc::to_string(learner.phase()));
 }
 
+void test_alert_text_and_json(void) {
+    mc::EventEntry event;
+    event.sequence = 7;
+    event.type = mc::EventType::AlarmRaised;
+    event.state = mc::MachineState::Working;
+    event.top_feature = static_cast<std::uint8_t>(mc::kAudioFeatureCount);
+    event.ewma = 5.5F;
+    event.top_z = 6.2F;
+    TEST_ASSERT_TRUE(mc::event_is_alert(event.type));
+    TEST_ASSERT_FALSE(mc::event_is_alert(mc::EventType::Boot));
+    TEST_ASSERT_FALSE(mc::event_is_alert(mc::EventType::LearnStarted));
+
+    TEST_ASSERT_EQUAL_STRING(
+        "machine-copilot 3FA2: ALARM\n"
+        "possible imbalance (rotation_1x +6.2 sigma)\n"
+        "drift 5.50, alarm above 3.90, state working",
+        mc::alert_text(event, "3FA2", 3.9).c_str());
+    TEST_ASSERT_EQUAL_STRING(
+        "{\"sequence\":7,\"time\":0,\"type\":\"alarm_raised\",\"state\":\"working\","
+        "\"ewma\":5.50,\"hint\":\"imbalance\",\"top_feature\":\"rotation_1x\",\"top_z\":6.2}",
+        mc::alert_json(event).c_str());
+
+    event.type = mc::EventType::AlarmCleared;
+    event.top_feature = mc::kNoFeature;
+    event.ewma = 1.2F;
+    TEST_ASSERT_EQUAL_STRING(
+        "machine-copilot 3FA2: alarm cleared\ndrift 1.20, state working",
+        mc::alert_text(event, "3FA2", 0.0).c_str());
+}
+
 int main(int argc, char** argv) {
     (void)argc;
     (void)argv;
@@ -377,5 +408,6 @@ int main(int argc, char** argv) {
     RUN_TEST(test_record_log_skips_a_torn_write);
     RUN_TEST(test_learner_runs_the_guided_sequence);
     RUN_TEST(test_learner_fixed_rotation_and_cancel);
+    RUN_TEST(test_alert_text_and_json);
     return UNITY_END();
 }

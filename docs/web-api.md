@@ -40,7 +40,8 @@ All responses are JSON unless noted. POST bodies are
 | `/api/events?n=50` | GET | Newest events first: boot, alarm raised/cleared, learning started/done/failed |
 | `/api/learn` | POST | `action=start` or `action=cancel` |
 | `/api/signature` | GET | Learned model: thresholds, `T_start`, off/on boundary and mean/std/samples per feature and state |
-| `/api/config` | GET/POST | `mains_hz` (50/60), `fixed_rotation_hz` (0 = learn it, else 5-200), `buzzer`, `ssid`, `wifi_pw`, `admin` (new password). Changing Wi-Fi restarts the module |
+| `/api/config` | GET/POST | `mains_hz` (50/60), `fixed_rotation_hz` (0 = learn it, else 5-200), `buzzer`, `ssid`, `wifi_pw`, `admin` (new password), `telegram_token`, `telegram_chat`, `mqtt_uri`, `mqtt_user`, `mqtt_pw`. Changing Wi-Fi restarts the module |
+| `/api/notify/test` | POST | Sends a test alert to Telegram and to the MQTT event topic; the result shows in `/api/now` under `notify` |
 
 ## Storage
 

@@ -13,6 +13,7 @@
 #include "app/alert.hpp"
 #include "app/decision.hpp"
 #include "app/net.hpp"
+#include "app/notify.hpp"
 #include "app/shared.hpp"
 #include "esp_http_server.h"
 #include "esp_log.h"
@@ -27,7 +28,7 @@ namespace mc::app {
 namespace {
 
 constexpr const char* kTag = "mc-web";
-constexpr std::size_t kMaxBody = 512;
+constexpr std::size_t kMaxBody = 1024;
 constexpr std::size_t kMaxChartPoints = 720;
 constexpr int kMaxHistoryHours = 168;
 
@@ -127,7 +128,7 @@ bool read_form(httpd_req_t* request, std::string& body) {
 }
 
 bool form_value(const std::string& body, const char* key, std::string& value) {
-    char raw[160];
+    char raw[256];
     if (httpd_query_key_value(body.c_str(), key, raw, sizeof(raw)) != ESP_OK) {
         return false;
     }
@@ -257,7 +258,8 @@ esp_err_t handle_now(httpd_req_t* request) {
         body += std::string(index == 0 ? "\"" : ",\"") + feature_name(index) +
                 "\":" + num(status.features[index]);
     }
-    body += "},\"network\":" + network_summary() + "}";
+    body += "},\"network\":" + network_summary();
+    body += ",\"notify\":" + notify_summary() + "}";
     return send_json(request, body);
 }
 
@@ -408,7 +410,17 @@ esp_err_t handle_signature(httpd_req_t* request) {
 std::string config_json(const Config& config) {
     return "{\"ssid\":" + quoted(config.wifi_ssid) + ",\"mains_hz\":" + num(config.mains_hz) +
            ",\"fixed_rotation_hz\":" + num(config.fixed_rotation_hz) +
-           ",\"buzzer\":" + boolean(config.buzzer) + "}";
+           ",\"buzzer\":" + boolean(config.buzzer) +
+           ",\"telegram_chat\":" + quoted(config.telegram_chat) +
+           ",\"telegram_token_set\":" + boolean(!config.telegram_token.empty()) +
+           ",\"mqtt_uri\":" + quoted(config.mqtt_uri) +
+           ",\"mqtt_user\":" + quoted(config.mqtt_user) + "}";
+}
+
+esp_err_t handle_notify_test(httpd_req_t* request) {
+    MC_REQUIRE_AUTH(request);
+    notify_request_test();
+    return send_json(request, "{\"ok\":true}");
 }
 
 esp_err_t handle_config_get(httpd_req_t* request) {
@@ -451,6 +463,33 @@ esp_err_t handle_config_post(httpd_req_t* request) {
         config.wifi_password = value;
         restart = true;
     }
+    if (form_value(body, "telegram_token", value)) {
+        // "-" clears the token; an empty field keeps the stored one.
+        if (value == "-") {
+            config.telegram_token.clear();
+        } else if (!value.empty()) {
+            if (value.find(':') == std::string::npos || value.size() > 100) {
+                return send_error(request, "400 Bad Request", "telegram_token_format");
+            }
+            config.telegram_token = value;
+        }
+    }
+    if (form_value(body, "telegram_chat", value)) {
+        config.telegram_chat = value.substr(0, 32);
+    }
+    if (form_value(body, "mqtt_uri", value)) {
+        if (!value.empty() && value.rfind("mqtt://", 0) != 0 &&
+            value.rfind("mqtts://", 0) != 0) {
+            return send_error(request, "400 Bad Request", "mqtt_uri_mqtt_or_mqtts");
+        }
+        config.mqtt_uri = value;
+    }
+    if (form_value(body, "mqtt_user", value)) {
+        config.mqtt_user = value.substr(0, 64);
+    }
+    if (form_value(body, "mqtt_pw", value) && !value.empty()) {
+        config.mqtt_password = value == "-" ? std::string() : value.substr(0, 64);
+    }
     if (form_value(body, "admin", value) && !value.empty() &&
         !set_admin_password(config, value)) {
         return send_error(request, "400 Bad Request", "admin_password_8_to_64_chars");
@@ -461,6 +500,7 @@ esp_err_t handle_config_post(httpd_req_t* request) {
     config_store(config);
     set_buzzer_enabled(config.buzzer);
     decision_update_config(config);
+    notify_update_config(config);
     send_json(request, "{\"ok\":true,\"restart\":" + std::string(boolean(restart)) +
                            ",\"config\":" + config_json(config) + "}");
     if (restart) {
@@ -495,6 +535,7 @@ bool start_web(const Config& config) {
         {"/api/signature", HTTP_GET, handle_signature, nullptr},
         {"/api/config", HTTP_GET, handle_config_get, nullptr},
         {"/api/config", HTTP_POST, handle_config_post, nullptr},
+        {"/api/notify/test", HTTP_POST, handle_notify_test, nullptr},
     };
     for (const httpd_uri_t& route : routes) {
         httpd_register_uri_handler(server, &route);

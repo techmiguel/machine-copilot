@@ -18,6 +18,12 @@ struct Config {
     double mains_hz = 50.0;
     double fixed_rotation_hz = 0.0;  // 0 = learn it
     bool buzzer = true;
+    // Alerts (MC-C6). Empty = channel off.
+    std::string telegram_token;
+    std::string telegram_chat;
+    std::string mqtt_uri;  // mqtt://host:1883 or mqtts://host:8883
+    std::string mqtt_user;
+    std::string mqtt_password;
 
     bool admin_set() const { return !admin_hash.empty(); }
 };
@@ -42,5 +48,10 @@ std::size_t history_latest(std::size_t count, RecordLog::Visitor visit,
 std::size_t events_latest(std::size_t count, RecordLog::Visitor visit,
                           void* context);
 std::size_t history_capacity();
+std::uint32_t events_next_sequence();
+
+// Next event sequence each alert channel still has to deliver.
+bool delivery_cursor_load(const char* channel, std::uint32_t& sequence);
+bool delivery_cursor_save(const char* channel, std::uint32_t sequence);
 
 }  // namespace mc::app

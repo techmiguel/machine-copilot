@@ -123,6 +123,14 @@ bool start_network(const Config& config) {
     return esp_wifi_start() == ESP_OK;
 }
 
+std::string device_id() {
+    std::uint8_t mac[6] = {};
+    esp_read_mac(mac, ESP_MAC_WIFI_SOFTAP);
+    char text[8];
+    std::snprintf(text, sizeof(text), "%02X%02X", mac[4], mac[5]);
+    return text;
+}
+
 bool network_connected() {
     return g_connected.load();
 }

@@ -50,8 +50,14 @@ svg{width:100%;height:220px;display:block}form{display:grid;gap:8px;grid-templat
 <label>Buzzer</label><select name="buzzer"><option value="1">on</option><option value="0">off</option></select>
 <label>Wi-Fi SSID</label><input name="ssid" maxlength="32">
 <label>Wi-Fi password</label><input name="wifi_pw" type="password" placeholder="unchanged" maxlength="63">
+<label>Telegram bot token</label><input name="telegram_token" type="password" placeholder="unchanged (- clears)" maxlength="100">
+<label>Telegram chat id</label><input name="telegram_chat" maxlength="32">
+<label>MQTT broker</label><input name="mqtt_uri" placeholder="mqtt://192.168.1.10:1883" maxlength="120">
+<label>MQTT user</label><input name="mqtt_user" maxlength="64">
+<label>MQTT password</label><input name="mqtt_pw" type="password" placeholder="unchanged (- clears)" maxlength="64">
 <label>New admin password</label><input name="admin" type="password" placeholder="unchanged" minlength="8" maxlength="64">
-<span></span><button class="primary">Save</button></form><p id="cfgmsg" class="muted"></p></section>
+<span></span><button class="primary">Save</button></form>
+<p><button onclick="testalert()">Send test alert</button> <span id="ntf" class="muted"></span></p><p id="cfgmsg" class="muted"></p></section>
 <section><h2>Live features</h2><table id="feat"></table><p class="muted"><a href="/api/signature">Learned signature (JSON)</a></p></section>
 </main>
 <script>
@@ -74,6 +80,7 @@ $('lhelp').textContent=HELP[l.phase]||'';
 $('sens').textContent=s.sensors_ok?'ok':'missing data';$('sens').className=s.sensors_ok?'ok':'bad';
 $('tm').textContent=fmt(s.machine_c,1)+' °C';$('ta').textContent=fmt(s.ambient_c,1)+' °C';
 $('vrms').textContent=fmt(s.features.rms*1000,1)+' mg';$('slev').textContent=fmt(s.features.total_level,1)+' dBFS';$('up').textContent=fmt(s.uptime_s/3600,1)+' h';
+$('ntf').textContent='Telegram: '+s.notify.telegram+' · MQTT: '+s.notify.mqtt;
 const n=s.network;$('net').textContent=n.connected?n.ip:(n.ap?'AP '+n.ap_ssid:'offline');
 $('feat').innerHTML=Object.entries(s.features).map(([k,v])=>'<tr><td>'+k+'</td><td>'+fmt(v,4)+'</td></tr>').join('');
 }catch(e){$('state').textContent='no connection'}}
@@ -89,7 +96,9 @@ async function events(){try{const e=await get('/api/events?n=30');
 $('events').innerHTML=e.events.map(v=>'<tr><td>'+when(v)+'</td><td>'+v.type+'</td><td>'+v.state+'</td><td>'+fmt(v.ewma)+'</td><td>'+(v.hint=='none'?'':v.hint+' ('+v.top_feature+' '+fmt(v.top_z,1)+' σ)')+'</td></tr>').join('');}catch(e){}}
 async function learn(a){if(a=='start'&&!confirm('Start learning? The machine must be OFF now.'))return;
 await fetch('/api/learn',{method:'POST',body:new URLSearchParams({action:a})});now()}
-async function loadcfg(){try{const c=await get('/api/config'),f=$('cfg');f.mains_hz.value=String(c.mains_hz);f.fixed_rotation_hz.value=c.fixed_rotation_hz;f.buzzer.value=c.buzzer?'1':'0';f.ssid.value=c.ssid}catch(e){}}
+async function loadcfg(){try{const c=await get('/api/config'),f=$('cfg');f.mains_hz.value=String(c.mains_hz);f.fixed_rotation_hz.value=c.fixed_rotation_hz;f.buzzer.value=c.buzzer?'1':'0';f.ssid.value=c.ssid;f.telegram_chat.value=c.telegram_chat;f.mqtt_uri.value=c.mqtt_uri;f.mqtt_user.value=c.mqtt_user;
+f.telegram_token.placeholder=c.telegram_token_set?'set (empty keeps, - clears)':'not set'}catch(e){}}
+async function testalert(){await fetch('/api/notify/test',{method:'POST'});$('cfgmsg').textContent='Test queued; status updates in a few seconds.'}
 async function save(ev){ev.preventDefault();const r=await fetch('/api/config',{method:'POST',body:new URLSearchParams(new FormData($('cfg')))});
 const j=await r.json();$('cfgmsg').textContent=r.ok?(j.restart?'Saved, restarting…':'Saved.'):'Error: '+j.error}
 now();history();events();loadcfg();setInterval(now,2000);setInterval(events,15000);setInterval(history,60000);

@@ -8,14 +8,16 @@ scoring, hysteresis, states, guided learning, failure hints, flash record log),
 the Python reference, CI and the `s3_raw` capture path are in place. The `s3`
 firmware runs the whole local chain: sensing, features, guided learning,
 decision, LED and buzzer, history and event logs in flash, and a password
-protected web panel. None of it has run on the prototype yet: the
-real-recordings gold test, on-board timing and every measured result are
-pending the bench. Telegram/MQTT alerts and battery modes follow.
+protected web panel, plus Telegram and MQTT alerts with Home Assistant
+discovery. None of it has run on the prototype yet: the real-recordings gold
+test, on-board timing and every measured result are pending the bench. Battery
+modes follow.
 
 See [docs/architecture.md](docs/architecture.md) for the design baseline,
 [docs/features.md](docs/features.md) for the feature definitions,
 [docs/model.md](docs/model.md) for the model and learning,
-[docs/web-api.md](docs/web-api.md) for the panel, API and storage, and
+[docs/web-api.md](docs/web-api.md) for the panel, API and storage,
+[docs/alerts.md](docs/alerts.md) for Telegram and MQTT, and
 [docs/bench-guide.md](docs/bench-guide.md) for flashing, first setup and the
 learning procedure.
 
